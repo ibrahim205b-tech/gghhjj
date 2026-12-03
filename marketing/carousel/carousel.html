@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Generator OS Carousel</title>
+<!--
+  كاروسيل إنستغرام (4 شرائح، 1080×1350) لتطبيق Generator OS.
+  النمط: خلفية كتان فاتحة، نص بلون رمادي أردوازي، عنوان عريض بالكشيدة،
+  تظليل للعبارات المهمة بصندوق أردوازي، صورة دائرية بإطار، وتوقيع خطّي في الأسفل.
+  التصدير: node render.js  ← ينتج out/slide-1.png … slide-4.png
+-->
+<style>
+  @font-face { font-family: "Lalezar"; src: url(fonts/Lalezar-Regular.ttf); }
+  @font-face { font-family: "Aref Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Noto Kufi Arabic"; src: url(fonts/NotoKufiArabic-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: "Noto Kufi Arabic"; src: url(fonts/NotoKufiArabic-Bold.ttf); font-weight: 700; }
+
+  :root {
+    --linen: #ebe7df;
+    --linen-dark: #dcd6cb;
+    --slate: #6c7a8f;
+    --slate-deep: #56647a;
+    --cream: #f4f1ea;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  .slide {
+    position: relative;
+    width: 1080px; height: 1350px;
+    overflow: hidden;
+    background-color: var(--linen);
+    color: var(--slate);
+    font-family: "Noto Kufi Arabic", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 110px;
+  }
+  /* نسيج الكتان: خيوط أفقية وعمودية + حبيبات */
+  .slide::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(120,110,95,.07) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,110,95,.06) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.35), transparent 70%);
+  }
+  .slide::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .slide > * { position: relative; z-index: 1; }
+
+  .content { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; padding-top: 60px; }
+
+  /* العنوان العريض (الشريحة الأولى) */
+  .headline {
+    font-family: "Lalezar", sans-serif;
+    font-size: 92px; line-height: 1.45;
+    text-align: center; color: var(--slate); white-space: nowrap;
+    text-shadow: 0 2px 0 rgba(255,255,255,.4);
+  }
+  /* النص الأساسي: مضبوط على الجانبين مثل البوستر */
+  .body {
+    font-size: 40px; font-weight: 700; line-height: 2.1;
+    text-align: justify; text-align-last: right;
+  }
+  .nw { white-space: nowrap; }
+
+  /* صندوق التظليل */
+  .hl {
+    background: var(--slate); color: var(--cream);
+    padding: .02em .22em .1em;
+    border-radius: 6px;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .headline .hl { padding: 0 .18em; border-radius: 8px; line-height: 1; display: inline-block; padding-bottom: .12em; }
+
+  /* الصورة الدائرية */
+  .portrait {
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 9px solid var(--slate);
+    overflow: hidden; background: #f5f6f8;
+    box-shadow: 0 12px 30px rgba(60,70,90,.18);
+    flex-shrink: 0;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+  /* التوقيع الخطّي والحسابات */
+  .signature { text-align: center; padding: 34px 0 52px; }
+  .signature .name {
+    font-family: "Aref Ruqaa", serif; font-weight: 700;
+    font-size: 60px; line-height: 1.1; color: #b9c0ca;
+    -webkit-text-stroke: 1.2px var(--slate-deep);
+  }
+  .signature .handle {
+    margin-top: 10px; direction: ltr;
+    font: italic 700 24px "Noto Kufi Arabic", sans-serif; letter-spacing: .04em; color: var(--slate);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .signature svg { width: 22px; height: 22px; fill: var(--slate); }
+</style>
+</head>
+<body>
+
+<!-- الشريحة 1: العنوان -->
+<section class="slide" id="s1">
+  <div class="content">
+    <h1 class="headline">
+      كيـــــف تديـــــر مولدتك<br>
+      <span class="hl">بلا دفاتر</span> ولا ضياع حساب؟
+    </h1>
+  </div>
+  <div class="portrait"><img src="../../docs/screenshots/phone_dashboard.png" alt=""></div>
+  <footer class="signature">
+    <div class="name">نظام إدارة المولدات الأهلية</div>
+    <div class="handle">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 13h6l-2 9 10-13h-6z"/></svg>
+      Generator OS
+    </div>
+  </footer>
+</section>
+
+<!-- الشريحة 2 -->
+<section class="slide" id="s2">
+  <div class="content">
+    <p class="body">
+      من أخطر ما يواجه صاحب المولدة أن تضيع الجبايـة بين الدفاتر والذاكـرة.
+      <span class="hl nw">الحل البسيط</span> نظام واحد يصدر فواتير الشهر بضغطة،
+      ويحسب دين كل مشترك، ويطبـــع الوصل للجابـي فـوراً.
+    </p>
+  </div>
+  <div class="portrait"><img src="../../docs/screenshots/phone_collector.png" alt=""></div>
+  <footer class="signature">
+    <div class="name">نظام إدارة المولدات الأهلية</div>
+    <div class="handle"><svg viewBox="0 0 24 24"><path d="M12 2 4 13h6l-2 9 10-13h-6z"/></svg>Generator OS</div>
+  </footer>
+</section>
+
+<!-- الشريحة 3 -->
+<section class="slide" id="s3">
+  <div class="content">
+    <p class="body">
+      <span class="hl">إذا انقطع الإنترنت عن الجابي، هل يتوقف عمله؟</span>
+      كلا، فالتطبيـق يعمل دون إنترنت بالكامل. يسجل الدفعات ويصدر الوصولات،
+      ثم يزامن البيانات بين الأجهزة متى توفـــر الاتصـال.
+    </p>
+  </div>
+  <div class="portrait"><img src="../../docs/screenshots/receipt_80mm.png" alt=""></div>
+  <footer class="signature">
+    <div class="name">نظام إدارة المولدات الأهلية</div>
+    <div class="handle"><svg viewBox="0 0 24 24"><path d="M12 2 4 13h6l-2 9 10-13h-6z"/></svg>Generator OS</div>
+  </footer>
+</section>
+
+<!-- الشريحة 4 -->
+<section class="slide" id="s4">
+  <div class="content">
+    <p class="body">
+      <span class="hl nw">قيد مزدوج لكل دينـار،</span> ولا حذف ولا تعديل للسجلات المالية؛
+      التصحيح بقيد عكسي موثق فقط. نسخ احتياطي مشفر وترخيص دائم.
+      <span class="hl nw">ابدأ اليوم وأغلق شهرك بثقة.</span>
+    </p>
+  </div>
+  <div class="portrait"><img src="../../docs/screenshots/phone_dashboard.png" alt=""></div>
+  <footer class="signature">
+    <div class="name">نظام إدارة المولدات الأهلية</div>
+    <div class="handle"><svg viewBox="0 0 24 24"><path d="M12 2 4 13h6l-2 9 10-13h-6z"/></svg>Generator OS</div>
+  </footer>
+</section>
+
+</body>
+</html>
