@@ -1,0 +1,26 @@
+{
+  "name": "showcase-video-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reusable Remotion production system for 9:16 app showcase episodes",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "qc": "bash scripts/qc.sh",
+    "stills": "bash scripts/stills.sh",
+    "render": "bash scripts/render-final.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.2"
+  }
+}
