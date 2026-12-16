@@ -19,7 +19,7 @@ html,body{background:#000}
 .page::before{right:0;box-shadow:0 14px 0 var(--yel)}
 .page::after{left:0;box-shadow:0 14px 0 var(--yel)}
 
-header{text-align:center;padding:46px 50px 18px}
+header{text-align:center;padding:28px 50px 14px}
 header h1{font:900 112px/1.15 'Cairo';color:var(--yel);letter-spacing:-1px;
   text-shadow:0 6px 0 var(--red-d), 0 14px 40px rgba(0,0,0,.6)}
 header h1 span{color:#fff}
@@ -27,6 +27,10 @@ header h1 span{color:#fff}
 .rule i{height:4px;width:220px;background:linear-gradient(to left,transparent,var(--red))}
 .rule i:last-child{background:linear-gradient(to right,transparent,var(--red))}
 .rule b{width:14px;height:14px;background:var(--yel);transform:rotate(45deg)}
+.phone{display:inline-flex;align-items:center;gap:12px;direction:ltr;background:var(--red);color:#fff;
+  font:800 34px/1 'Alexandria';letter-spacing:2px;padding:10px 30px 12px;transform:skewX(-10deg);box-shadow:6px 6px 0 var(--yel)}
+.phone span{display:inline-flex;align-items:center;gap:12px;transform:skewX(10deg)}
+.phone svg{width:30px;height:30px;fill:var(--yel)}
 
 main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:22px 48px 40px}
 .col{position:relative;display:flex;flex-direction:column}
@@ -50,7 +54,7 @@ li b{font:800 26px 'Alexandria';color:var(--yel);direction:ltr;text-align:left}
 <div class="page">
   <header>
     <h1>مطعم <span>الحجي</span></h1>
-    <div class="rule"><i></i><b></b><i></i></div>
+    <div class="rule"><i></i><b></b><div class="phone"><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>07700240001</span></div><b></b><i></i></div>
   </header>
   <main>{{COLUMNS}}</main>
 </div>
