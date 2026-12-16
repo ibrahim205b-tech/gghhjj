@@ -21,7 +21,7 @@ S = {
 }
 def col(key, num):
     t, sub, groups = S[key]
-    h = f'<section class="col"><div class="cat"><span class="num">{num}</span><div><h2>{t}</h2><small>{sub}</small></div></div>'
+    h = f'<section class="col"><div class="cat"><h2>{t}</h2></div>'
     for g, items in groups:
         h += f'<h3><span>{g}</span></h3><ul>'
         for n, p in items:

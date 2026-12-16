@@ -5,137 +5,54 @@
 <title>منيو مطعم الحجي</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{
-  --red:#E3141B; --red-d:#9E0B10; --yel:#FFC21A; --yel-l:#FFD95A;
-  --blk:#0A0A0A; --ink:#141414; --line:rgba(255,255,255,.14);
-}
+:root{--red:#E3141B;--red-d:#9E0B10;--yel:#FFC21A;--blk:#0A0A0A}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#000}
-.page{
-  width:1240px;height:1754px;position:relative;overflow:hidden;
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;display:flex;flex-direction:column;
   background:
-    radial-gradient(900px 500px at 85% -5%, rgba(227,20,27,.38), transparent 60%),
-    radial-gradient(700px 500px at 0% 100%, rgba(227,20,27,.22), transparent 60%),
+    radial-gradient(900px 420px at 50% -8%, rgba(227,20,27,.40), transparent 65%),
+    radial-gradient(700px 500px at 0% 105%, rgba(227,20,27,.18), transparent 60%),
     repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px),
     var(--blk);
-  font-family:'Cairo',sans-serif;color:#fff;
-  display:flex;flex-direction:column;
-}
+  font-family:'Cairo',sans-serif;color:#fff}
+.page::before,.page::after{content:"";position:absolute;top:0;width:150px;height:14px;background:var(--red)}
+.page::before{right:0;box-shadow:0 14px 0 var(--yel)}
+.page::after{left:0;box-shadow:0 14px 0 var(--yel)}
 
-/* ---------- HEADER ---------- */
-header{position:relative;height:610px;padding:44px 70px 0;overflow:hidden}
-.slash{position:absolute;top:-120px;left:-140px;width:620px;height:740px;
-  background:linear-gradient(160deg,var(--red) 0%,var(--red-d) 100%);
-  transform:skewX(-14deg);box-shadow:0 0 0 14px rgba(255,194,26,.95), 0 0 0 26px var(--blk), 0 0 0 30px rgba(255,194,26,.35);}
-.slash::after{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 3px, transparent 3px 22px)}
-.brand{position:relative;z-index:2;width:640px}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 22px 'Alexandria';color:var(--yel);letter-spacing:.5px}
-.eyebrow::before{content:"";width:46px;height:4px;background:var(--yel);border-radius:2px}
-.brand h1{font:900 140px/0.98 'Cairo';color:var(--yel);margin-top:10px;
-  text-shadow:0 6px 0 var(--red-d), 0 14px 40px rgba(0,0,0,.6);letter-spacing:-2px}
-.brand h1 span{color:#fff}
-.tag{margin-top:62px;display:inline-block;background:var(--red);
-  font:800 30px 'Alexandria';padding:10px 30px 14px;transform:skewX(-10deg);
-  box-shadow:8px 8px 0 var(--yel)}
-.tag em{display:inline-block;transform:skewX(10deg);font-style:normal}
-.tag em b{color:var(--yel)}
+header{text-align:center;padding:46px 50px 18px}
+header h1{font:900 112px/1.15 'Cairo';color:var(--yel);letter-spacing:-1px;
+  text-shadow:0 6px 0 var(--red-d), 0 14px 40px rgba(0,0,0,.6)}
+header h1 span{color:#fff}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.rule i{height:4px;width:220px;background:linear-gradient(to left,transparent,var(--red))}
+.rule i:last-child{background:linear-gradient(to right,transparent,var(--red))}
+.rule b{width:14px;height:14px;background:var(--yel);transform:rotate(45deg)}
 
-.plates{position:absolute;z-index:3;left:70px;top:90px;width:470px;height:400px}
-.plate{position:absolute;border-radius:50%;overflow:hidden;
-  border:7px solid var(--yel);box-shadow:0 18px 40px rgba(0,0,0,.65), 0 0 0 4px var(--blk)}
-.plate img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.15) contrast(1.05)}
-.p1{width:250px;height:250px;left:110px;top:10px}
-.p2{width:178px;height:178px;left:0;top:215px}
-.p3{width:178px;height:178px;left:200px;top:245px}
-.p4{width:150px;height:150px;left:340px;top:120px}
-
-.meta{position:relative;z-index:3;margin-top:26px;display:flex;gap:16px}
-.chip{display:flex;align-items:center;gap:10px;border:2px solid var(--line);
-  background:rgba(255,255,255,.04);padding:8px 20px;border-radius:40px;font:700 21px 'Cairo'}
-.chip svg{width:22px;height:22px;fill:var(--yel)}
-.chip.ph{direction:ltr;font:800 22px 'Alexandria';letter-spacing:1px;color:var(--yel);border-color:rgba(255,194,26,.5)}
-
-/* ---------- BODY ---------- */
-.ribbon{display:flex;align-items:center;justify-content:space-between;
-  margin:0 70px;padding:14px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);
-  font:600 18px 'Alexandria';color:#bdbdbd}
-.ribbon b{color:var(--yel);font-weight:800}
-.ribbon .dots{display:flex;gap:8px}
-.ribbon .dots i{width:9px;height:9px;border-radius:50%;background:var(--red)}
-.ribbon .dots i:nth-child(2){background:var(--yel)}
-
-main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding:24px 70px 20px}
-.col{position:relative}
-.col+.col::before{content:"";position:absolute;right:-23px;top:8px;bottom:8px;width:1px;
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:22px 48px 40px}
+.col{position:relative;display:flex;flex-direction:column}
+.col+.col::before{content:"";position:absolute;right:-20px;top:6px;bottom:6px;width:1px;
   background:linear-gradient(transparent,rgba(255,194,26,.45),transparent)}
-.cat{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.num{font:900 46px/1 'Alexandria';color:transparent;-webkit-text-stroke:2px var(--red)}
-.cat h2{font:900 31px/1.15 'Alexandria';color:var(--yel)}
-.cat small{display:block;font:600 15px 'Alexandria';color:#9a9a9a;margin-top:2px}
-h3{margin:13px 0 5px;display:flex;align-items:center;gap:10px}
-h3 span{background:var(--red);color:#fff;font:800 16.5px 'Alexandria';padding:4px 14px 6px;
+.cat{text-align:center;margin-bottom:4px}
+.cat h2{display:inline-block;font:900 38px/1.25 'Cairo';color:var(--blk);background:var(--yel);
+  padding:2px 26px 8px;transform:skewX(-10deg);box-shadow:6px 6px 0 var(--red)}
+h3{margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h3 span{background:var(--red);color:#fff;font:800 22px 'Alexandria';padding:4px 16px 7px;
   transform:skewX(-10deg);display:inline-block}
-h3::after{content:"";flex:1;height:2px;background:linear-gradient(to left,rgba(227,20,27,.7),transparent)}
+h3::after{content:"";flex:1;height:2px;background:linear-gradient(to left,rgba(227,20,27,.8),transparent)}
 ul{list-style:none}
-li{display:flex;align-items:baseline;gap:8px;padding:2.4px 0;font:700 19px/1.35 'Cairo'}
+li{display:flex;align-items:baseline;gap:8px;padding:7.5px 0;font:700 26px/1.4 'Cairo'}
 li .n{white-space:nowrap}
-li i{flex:1;border-bottom:2px dotted rgba(255,255,255,.22);transform:translateY(-5px)}
-li b{font:800 19px 'Alexandria';color:var(--yel);direction:ltr;min-width:66px;text-align:left}
-
-/* ---------- FOOTER ---------- */
-footer{position:relative;height:168px;background:var(--red);display:flex;align-items:center;
-  justify-content:space-between;padding:0 70px;overflow:hidden}
-footer::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px)}
-footer::after{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--yel)}
-.feats{position:relative;display:flex;gap:30px}
-.feat{display:flex;align-items:center;gap:12px;font:800 23px 'Alexandria'}
-.feat svg{width:44px;height:44px;padding:9px;border-radius:50%;background:var(--blk);fill:var(--yel)}
-.call{position:relative;background:var(--blk);padding:16px 34px;transform:skewX(-10deg);
-  box-shadow:-8px 8px 0 var(--yel)}
-.call div{transform:skewX(10deg);text-align:center}
-.call small{display:block;font:700 17px 'Alexandria';color:#cfcfcf}
-.call strong{display:block;font:900 38px/1.1 'Alexandria';color:var(--yel);direction:ltr;letter-spacing:1px}
+li i{flex:1;min-width:12px;border-bottom:2px dotted rgba(255,255,255,.25);transform:translateY(-7px)}
+li b{font:800 26px 'Alexandria';color:var(--yel);direction:ltr;text-align:left}
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div class="slash"></div>
-    <div class="plates">
-      <div class="plate p1"><img src="grill.jpg" alt=""></div>
-      <div class="plate p2"><img src="pizza.jpg" alt=""></div>
-      <div class="plate p3"><img src="burger.jpg" alt=""></div>
-      <div class="plate p4"><img src="chicken.jpg" alt=""></div>
-    </div>
-    <div class="brand">
-      <div class="eyebrow">قائمة الطعام</div>
-      <h1>مطعم <span>الحجي</span></h1>
-      <div class="tag"><em>ألذ الوجبات السريعة <b>•</b> طعم لا يقاوم</em></div>
-    <div class="meta">
-        <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>المعامل - بستان سامي</div>
-        <div class="chip ph"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>07700240001</div>
-      </div>
-      </div>
-</header>
-
-  <div class="ribbon">
-    <span>جميع الأسعار <b>بالدينار العراقي</b></span>
-    <span class="dots"><i></i><i></i><i></i></span>
-    <span>مشويات <b>•</b> بركر <b>•</b> كنتاكي <b>•</b> بيتزا <b>•</b> فلافل</span>
-  </div>
-
+    <h1>مطعم <span>الحجي</span></h1>
+    <div class="rule"><i></i><b></b><i></i></div>
+  </header>
   <main>{{COLUMNS}}</main>
-
-  <footer>
-    <div class="feats">
-      <div class="feat"><svg viewBox="0 0 24 24"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>توصيل سريع</div>
-      <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>أجود المكونات</div>
-      <div class="feat"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.4C7.7 20 9 20 10 20 21 20 21 3 21 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5 3.8 17.3 3.8 17.3C7 8 17 8 17 8z"/></svg>طعام طازج يومياً</div>
-    </div>
-    <div class="call"><div><small>للطلب والتوصيل</small><strong>07700240001</strong></div></div>
-  </footer>
 </div>
 </body>
 </html>
