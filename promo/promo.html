@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../menu/fonts.css">
+<style>
+:root{--red:#E3141B;--red-d:#9E0B10;--yel:#FFC21A;--blk:#0A0A0A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cairo',sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+.L{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity}
+.big{font:900 190px/1.1 'Cairo';text-shadow:0 10px 0 var(--red-d),0 20px 60px rgba(0,0,0,.8)}
+.y{color:var(--yel)} .w{color:#fff}
+.tag{display:inline-block;background:var(--red);font:800 60px/1.3 'Alexandria';padding:8px 44px 18px;
+  transform:skewX(-10deg);box-shadow:10px 10px 0 var(--yel)}
+.tag span{display:inline-block;transform:skewX(10deg)}
+.ytag{display:inline-block;background:var(--yel);color:var(--blk);font:900 64px/1.3 'Cairo';padding:4px 44px 16px;
+  transform:skewX(-10deg);box-shadow:10px 10px 0 var(--red)}
+.ytag span{display:inline-block;transform:skewX(10deg)}
+.price{font:900 230px/1 'Alexandria';color:var(--yel);direction:ltr;text-shadow:0 10px 0 var(--red-d),0 24px 60px rgba(0,0,0,.85)}
+.cur{font:800 70px 'Alexandria';color:#fff;margin-left:24px}
+.mark{position:absolute;top:70px;right:60px;font:900 64px/1 'Cairo';opacity:0;text-shadow:0 4px 0 var(--red-d),0 8px 24px rgba(0,0,0,.8)}
+.bars{position:absolute;top:0;width:200px;height:18px;background:var(--red);box-shadow:0 18px 0 var(--yel)}
+.rule{display:flex;align-items:center;justify-content:center;gap:16px}
+.rule i{height:6px;width:240px;background:linear-gradient(to left,transparent,var(--red))}
+.rule i:last-child{background:linear-gradient(to right,transparent,var(--red))}
+.rule b{width:22px;height:22px;background:var(--yel);transform:rotate(45deg)}
+.phone{display:inline-flex;align-items:center;gap:20px;direction:ltr;background:var(--red);color:#fff;
+  font:800 76px/1 'Alexandria';letter-spacing:3px;padding:24px 54px 28px;transform:skewX(-10deg);box-shadow:12px 12px 0 var(--yel)}
+.phone span{display:inline-flex;align-items:center;gap:20px;transform:skewX(10deg)}
+.phone svg{width:64px;height:64px;fill:var(--yel)}
+.chip{display:inline-flex;align-items:center;gap:14px;border:3px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);
+  padding:14px 40px;border-radius:60px;font:700 50px 'Cairo'}
+.chip svg{width:46px;height:46px;fill:var(--yel)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
+#fade{position:absolute;inset:0;background:#000;opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <!-- S1 -->
+  <div class="L" id="t1" style="top:230px"><div class="big" style="font-size:160px;white-space:nowrap"><span class="y">مطعم</span> <span class="w">الحجي</span></div></div>
+  <div class="L" id="t1b" style="top:470px"><div class="tag"><span>طعم لا يقاوم</span></div></div>
+  <!-- S2 -->
+  <div class="L" id="t2a" style="top:1290px"><div class="big w" style="font-size:210px">مشويات</div></div>
+  <div class="L" id="t2b" style="top:1530px"><div class="ytag" style="font-size:84px"><span>على الفحم</span></div></div>
+  <!-- S3 word slams -->
+  <div class="L" id="w0" style="top:820px"><div class="big y" style="font-size:250px">كباب</div></div>
+  <div class="L" id="w1" style="top:820px"><div class="big w" style="font-size:250px">تكة</div></div>
+  <div class="L" id="w2" style="top:820px"><div class="big y" style="font-size:250px">معلاك</div></div>
+  <div class="L" id="w3" style="top:820px"><div class="big w" style="font-size:250px">أجنحة</div></div>
+  <!-- S4 price -->
+  <div class="L" id="t4a" style="top:1300px"><div class="tag" style="font-size:64px"><span>نفر أجنحة على التمن</span></div></div>
+  <div class="L" id="t4b" style="top:1470px"><div class="price"><span id="num">10,000</span><span class="cur">د.ع</span></div></div>
+  <!-- S5 end card -->
+  <div class="L" id="e1" style="top:470px"><div class="big" style="font-size:230px"><span class="y">مطعم</span><br><span class="w">الحجي</span></div></div>
+  <div class="L" id="e2" style="top:1060px"><div class="rule"><i></i><b></b><i></i></div></div>
+  <div class="L" id="e3" style="top:1130px"><div class="tag" style="font-size:44px;padding:8px 34px 16px"><span>ألذ الوجبات السريعة • طعم لا يقاوم</span></div></div>
+  <div class="L" id="e4" style="top:1340px"><div class="phone"><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>07700240001</span></div></div>
+  <div class="L" id="e5" style="top:1560px"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>المعامل - بستان سامي</div></div>
+  <div class="L" id="e6" style="top:1700px"><div style="font:800 52px 'Alexandria';color:var(--yel)">توصيل سريع <span style="color:#fff">•</span> طعام طازج يومياً</div></div>
+
+  <div class="mark" id="mark"><span class="y">مطعم</span> الحجي</div>
+  <div class="bars" style="right:0"></div><div class="bars" style="left:0"></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const FPS=30, DUR=14, NSRC=193, SFPS=24;
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const fx=document.getElementById('fx'), fctx=fx.getContext('2d');
+const W=1080,H=1920;
+const imgs=[];
+window.loadAll=async()=>{
+  await Promise.all(Array.from({length:NSRC},(_,i)=>new Promise(r=>{const im=new Image();im.onload=r;im.src='src/f'+String(i+1).padStart(3,'0')+'.jpg';imgs[i]=im;})));
+  await document.fonts.ready;
+};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-cl(t),3);
+const eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const back=t=>{t=cl(t);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+// scenes: [start,end, srcStart, speed, z0,z1, fx,fy]
+const S=[
+ [0,2.5, 0.0,1.0, 1.40,1.08, .5,.5],
+ [2.5,4.5, 2.5,0.5, 1.95,2.15, .55,.42],
+ [4.5,6.5, 3.6,0.9, 2.30,2.55, .14,.10],
+ [6.5,10, 5.4,0.72, 1.28,1.04, .5,.56],
+ [10,14, 7.9,0.0, 1.05,1.18, .5,.5],
+];
+const CUTS=[2.5,4.5,6.5,10];
+// word slams in S3
+const WT=[4.6,5.05,5.5,5.95];
+
+function cutEnergy(t){ // 0..1 spike around cuts
+  let e=0; for(const c of CUTS){const d=t-c; if(d>=-0.22&&d<0) e=Math.max(e,Math.pow((d+0.22)/0.22,2)); else if(d>=0&&d<0.35) e=Math.max(e,Math.pow(1-d/0.35,2));}
+  for(const w of [0.35,...WT,7.0]){const d=t-w; if(d>=0&&d<0.25) e=Math.max(e,0.55*Math.pow(1-d/0.25,2));}
+  return e;
+}
+function srcFrame(t){
+  let s=S.find(s=>t>=s[0]&&t<s[1])||S[S.length-1];
+  const lt=t-s[0], st=Math.min(s[2]+lt*s[3], (NSRC-1)/SFPS);
+  return {s,lt,st,p:(t-s[0])/(s[1]-s[0])};
+}
+function drawSource(c,st,z,fxn,fyn,ox,oy,rot){
+  const fpos=st*SFPS, i=Math.floor(fpos), fr=fpos-i;
+  const w=W*z,h=H*z; let x=W/2-fxn*w, y=H/2-fyn*h;
+  x=cl(x,W-w,0); y=cl(y,H-h,0);
+  c.save(); c.translate(W/2+ox,H/2+oy); c.rotate(rot); c.translate(-W/2,-H/2);
+  c.drawImage(imgs[cl(i,0,NSRC-1)],x,y,w,h);
+  if(fr>0.05 && i+1<NSRC){c.globalAlpha=fr;c.drawImage(imgs[i+1],x,y,w,h);c.globalAlpha=1}
+  c.restore();
+}
+const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tctx=tmp.getContext('2d');
+const ch=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c});
+
+function render(t){
+  const {s,lt,st,p}=srcFrame(t);
+  const e=cutEnergy(t);
+  // camera
+  let z=lerp(s[4],s[5],eio(p));
+  // whip: zoom punch around cuts
+  let punch=0; for(const c of CUTS){const d=t-c; if(d>=-0.22&&d<0) punch=Math.max(punch,0.35*Math.pow((d+0.22)/0.22,2.2)); if(d>=0&&d<0.4) punch=Math.max(punch,0.30*Math.pow(1-d/0.4,2.5));}
+  if(t<0.5) punch=Math.max(punch,0.25*Math.pow(1-t/0.5,2));
+  z*=1+punch;
+  const sh=e*26, ox=(rnd(t*977)-.5)*2*sh, oy=(rnd(t*577+3)-.5)*2*sh, rot=(rnd(t*311)-.5)*0.02*e;
+  // base layer
+  tctx.clearRect(0,0,W,H);
+  tctx.filter=`contrast(1.14) saturate(1.28) brightness(${s===S[4]?0.42:1.02})${s===S[4]?' blur(16px)':''}${e>.3?` blur(${(e-.3)*7}px)`:''}`;
+  // motion ghosts on whip
+  if(punch>0.08){ for(let k=3;k>=1;k--){tctx.globalAlpha=0.22; drawSource(tctx,st,z*(1+k*punch*0.12),s[6],s[7],ox,oy,rot);} tctx.globalAlpha=1;}
+  drawSource(tctx,st,z,s[6],s[7],ox,oy,rot);
+  tctx.filter='none';
+  // RGB split
+  ctx.globalCompositeOperation='source-over'; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+  const split=e*34;
+  if(split>1.5){
+    const cols=['#f00','#0f0','#00f'], offs=[[split,0],[0,0],[-split,split*0.3]];
+    ch.forEach((c,k)=>{const g=c.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.drawImage(tmp,0,0);g.globalCompositeOperation='multiply';g.fillStyle=cols[k];g.fillRect(0,0,W,H);});
+    ctx.globalCompositeOperation='lighter';
+    ch.forEach((c,k)=>ctx.drawImage(c,offs[k][0],offs[k][1]));
+    ctx.globalCompositeOperation='source-over';
+    // glitch slices
+    const n=Math.floor(e*9);
+    for(let k=0;k<n;k++){const y=rnd(t*91+k)*H, hh=20+rnd(t*13+k)*110, dx=(rnd(t*7+k)-.5)*160*e; ctx.drawImage(cv,0,y,W,hh,dx,y,W,hh);}
+  } else ctx.drawImage(tmp,0,0);
+  // warm grade + vignette
+  ctx.globalCompositeOperation='soft-light'; ctx.fillStyle='rgba(255,120,30,0.22)'; ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='source-over';
+  const vg=ctx.createRadialGradient(W/2,H/2,H*0.25,W/2,H/2,H*0.75); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.72)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  // text-readability gradients
+  const top=ctx.createLinearGradient(0,0,0,800); top.addColorStop(0,'rgba(0,0,0,.75)'); top.addColorStop(1,'rgba(0,0,0,0)');
+  const bot=ctx.createLinearGradient(0,H,0,H-900); bot.addColorStop(0,'rgba(0,0,0,.85)'); bot.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=top; ctx.fillRect(0,0,W,800); ctx.fillStyle=bot; ctx.fillRect(0,H-900,W,900);
+  if(t>=4.5&&t<6.5){ctx.fillStyle=`rgba(0,0,0,${0.35})`;ctx.fillRect(0,0,W,H);}
+  // embers
+  fctx.clearRect(0,0,W,H); fctx.globalCompositeOperation='lighter';
+  const dens = (t>=4.5&&t<6.5)||t>=10 ? 110 : 55;
+  for(let k=0;k<dens;k++){
+    const life=2.2+rnd(k)*2.5, ph=((t+rnd(k+50)*life)%life)/life;
+    const x=rnd(k+100)*W + Math.sin(t*2+k)*30*ph, y=H+40-ph*(H*0.9+rnd(k+7)*400);
+    const r=(1.5+rnd(k+9)*4.5)*(1-ph*0.6), a=Math.sin(ph*Math.PI)*0.9;
+    const g=fctx.createRadialGradient(x,y,0,x,y,r*5); g.addColorStop(0,`rgba(255,${180+rnd(k)*60|0},80,${a})`); g.addColorStop(.3,`rgba(255,90,20,${a*.5})`); g.addColorStop(1,'rgba(255,40,0,0)');
+    fctx.fillStyle=g; fctx.fillRect(x-r*5,y-r*5,r*10,r*10);
+  }
+  fctx.globalCompositeOperation='source-over';
+  // light leak on cuts
+  if(e>0.05){const lg=fctx.createRadialGradient(W*0.15,H*0.2,0,W*0.15,H*0.2,W*1.2); lg.addColorStop(0,`rgba(255,170,40,${0.55*e})`); lg.addColorStop(1,'rgba(227,20,27,0)'); fctx.globalCompositeOperation='screen'; fctx.fillStyle=lg; fctx.fillRect(0,0,W,H); fctx.globalCompositeOperation='source-over';}
+
+  // flash
+  let fl=0; for(const c of CUTS){const d=t-c; if(d>=0&&d<0.18) fl=Math.max(fl,0.85*(1-d/0.18)); if(d>=-0.06&&d<0) fl=Math.max(fl,0.85*(d+0.06)/0.06);}
+  for(const w of WT){const d=t-w; if(d>=0&&d<0.12) fl=Math.max(fl,0.45*(1-d/0.12));}
+  document.getElementById('flash').style.opacity=fl;
+  document.getElementById('fade').style.opacity= t<0.15? 1-t/0.15 : (t>13.5? (t-13.5)/0.5 : 0);
+
+  // ---- TEXT ----
+  const set=(id,op,tr)=>{const el=document.getElementById(id);el.style.opacity=cl(op);el.style.transform=tr;};
+  const jx=()=>((rnd(t*411)-.5)*sh*0.6).toFixed(1);
+  // slam helper: appears at a, scale from big
+  const slam=(a,b,from=2.6)=>{const k=(t-a)/0.28; const sc=t<a?from:lerp(from,1,back(k)); const op=t<a?0:(t>b?1-(t-b)/0.15:cl(k*3)); return [op,sc]};
+  let [o,sc]=slam(0.35,2.3); if(t>2.3){sc=1+(t-2.3)*3;} set('t1',t<2.5?o:0,`translateX(${jx()}px) scale(${sc})`);
+  let k=eo((t-0.95)/0.35); set('t1b',t<0.95||t>=2.5?0:(t>2.3?1-(t-2.3)/0.15:k),`translateX(${(1-k)*-900}px)`);
+  [o,sc]=slam(2.62,4.3,3); if(t>4.3) sc=1+(t-4.3)*2.5; set('t2a',t>=2.5&&t<4.5?o:0,`translateX(${jx()}px) scale(${sc})`);
+  k=eo((t-3.05)/0.3); set('t2b',t<3.05||t>=4.5?0:(t>4.3?1-(t-4.3)/0.15:k),`translateY(${(1-k)*200}px) scale(${lerp(.6,1,k)})`);
+  WT.forEach((w,i)=>{const end=WT[i+1]||6.45; const kk=(t-w)/0.2; const on=t>=w&&t<end; const sc2=lerp(3.2,1,back(kk))*(1+cl(t-w)*0.08);
+    set('w'+i,on?cl(kk*3):0,`scale(${sc2}) rotate(${(i%2?-1:1)*3*(1-cl(kk))}deg)`);});
+  k=eo((t-6.75)/0.35); set('t4a',t<6.75||t>=10?0:(t>9.8?1-(t-9.8)/0.2:k),`translateX(${(1-k)*1000}px)`);
+  k=(t-7.0)/0.3; set('t4b',t<7.0||t>=10?0:(t>9.8?1-(t-9.8)/0.2:cl(k*3)),`scale(${lerp(2.4,1,back(k))}) translateX(${jx()}px)`);
+  const cnt=Math.round(eo((t-7.0)/1.0)*10000/250)*250; document.getElementById('num').textContent=cnt.toLocaleString('en-US');
+  // watermark during S2-S4
+  set('mark',t>=2.6&&t<9.9?0.92:0,'none');
+  // end card
+  k=(t-10.15)/0.35; set('e1',t<10.15?0:cl(k*3),`scale(${lerp(2.2,1,back(k))*(1+cl(t-10.5,0,4)*0.015)}) translateX(${jx()}px)`);
+  k=eo((t-10.6)/0.4); set('e2',t<10.6?0:k,`scaleX(${k})`);
+  k=eo((t-10.8)/0.35); set('e3',t<10.8?0:k,`translateX(${(1-k)*-1000}px)`);
+  k=(t-11.2)/0.3; set('e4',t<11.2?0:cl(k*3),`scale(${lerp(1.8,1,back(k))})`);
+  k=eo((t-11.6)/0.35); set('e5',t<11.6?0:k,`translateY(${(1-k)*80}px)`);
+  k=eo((t-11.9)/0.35); set('e6',t<11.9?0:k,`translateY(${(1-k)*80}px)`);
+}
+window.render=render;
+</script>
+</body>
+</html>
