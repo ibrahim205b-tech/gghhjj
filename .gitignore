@@ -19,3 +19,6 @@ app/android/key.properties
 server/data/
 server/*.db
 *.gosbak
+
+# Built APKs are delivered via CI artifacts, never committed
+*.apk
