@@ -14,6 +14,8 @@ class SqliteUnitOfWork implements UnitOfWork {
     sales: _Sales(ex),
     audit: _Audit(ex),
     settings: _Settings(ex),
+    workers: _Workers(ex),
+    shifts: _Shifts(ex),
   );
 
   @override
@@ -246,4 +248,59 @@ class _Settings implements SettingsRepository {
   Future<Map<String, String?>> all() async => {
     for (final r in await ex.query('app_settings')) r['key'] as String: r['value'] as String?,
   };
+}
+
+class _Workers implements WorkerRepository {
+  final DatabaseExecutor ex;
+  _Workers(this.ex);
+  @override
+  Future<List<Worker>> all({bool includeInactive = false}) async => (await ex.query(
+    'workers',
+    where: includeInactive ? null : 'active = 1',
+    orderBy: 'active DESC, sort_order, name',
+  )).map(Worker.fromRow).toList();
+  @override
+  Future<Worker?> byId(String id) async {
+    final r = await ex.query('workers', where: 'id = ?', whereArgs: [id]);
+    return r.isEmpty ? null : Worker.fromRow(r.first);
+  }
+
+  @override
+  Future<void> insert(Map<String, Object?> row) => ex.insert('workers', row);
+  @override
+  Future<void> update(String id, Map<String, Object?> changes) =>
+      ex.update('workers', changes, where: 'id = ?', whereArgs: [id]);
+}
+
+class _Shifts implements ShiftRepository {
+  final DatabaseExecutor ex;
+  _Shifts(this.ex);
+
+  static const _select = '''SELECT s.*, u.name AS started_by_name FROM shifts s
+      LEFT JOIN users u ON u.id = s.started_by''';
+
+  @override
+  Future<Shift?> current() async {
+    final r = await ex.rawQuery('$_select WHERE s.closed_at IS NULL ORDER BY s.started_at DESC LIMIT 1');
+    return r.isEmpty ? null : Shift.fromRow(r.first);
+  }
+
+  @override
+  Future<void> insert(Map<String, Object?> row) => ex.insert('shifts', row);
+  @override
+  Future<void> update(String id, Map<String, Object?> changes) =>
+      ex.update('shifts', changes, where: 'id = ?', whereArgs: [id]);
+  @override
+  Future<List<Shift>> history({int limit = 30}) async =>
+      (await ex.rawQuery('$_select ORDER BY s.started_at DESC LIMIT ?', [limit])).map(Shift.fromRow).toList();
+
+  @override
+  Future<List<Expense>> wagePayments(String shiftId) async => (await ex.rawQuery(
+    '''SELECT e.*, c.name AS category_name, u.name AS created_by_name
+       FROM expenses e LEFT JOIN expense_categories c ON c.id = e.category_id
+       LEFT JOIN users u ON u.id = e.created_by
+       WHERE e.shift_id = ? AND e.worker_id IS NOT NULL AND e.status = 'active'
+       ORDER BY e.created_at''',
+    [shiftId],
+  )).map(Expense.fromRow).toList();
 }

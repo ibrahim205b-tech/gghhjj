@@ -12,6 +12,7 @@ import '../providers.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'expense_details_screen.dart';
+import 'wages_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   final void Function(int tab) onOpen;
@@ -249,7 +250,9 @@ class _QuickGrid extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(18),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
-                  onTap: () => openExpenseSheet(context, ref, category: cat),
+                  onTap: () => cat.id == 'cat_workers'
+                      ? Navigator.push(context, MaterialPageRoute(builder: (_) => const WagesScreen()))
+                      : openExpenseSheet(context, ref, category: cat),
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18),

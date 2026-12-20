@@ -96,6 +96,34 @@ final List<List<String>> migrations = [
       value TEXT,
       updated_at TEXT NOT NULL)''',
   ],
+  // v2 — workers with fixed daily wages, paid once per shift.
+  [
+    '''CREATE TABLE workers(
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      daily_wage INTEGER NOT NULL CHECK(daily_wage > 0),
+      active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL)''',
+    '''CREATE TABLE shifts(
+      id TEXT PRIMARY KEY,
+      started_at TEXT NOT NULL,
+      started_by TEXT REFERENCES users(id),
+      closed_at TEXT,
+      closed_by TEXT REFERENCES users(id),
+      paid_count INTEGER,
+      paid_total INTEGER)''',
+    // Only one open shift at a time.
+    "CREATE UNIQUE INDEX idx_one_open_shift ON shifts(ifnull(closed_at, 'open')) WHERE closed_at IS NULL",
+    'ALTER TABLE expenses ADD COLUMN worker_id TEXT REFERENCES workers(id)',
+    'ALTER TABLE expenses ADD COLUMN shift_id TEXT REFERENCES shifts(id)',
+    // A worker's wage can be handed over only once per shift (a cancelled
+    // payment frees the slot again).
+    "CREATE UNIQUE INDEX idx_wage_once_per_shift ON expenses(worker_id, shift_id) "
+        "WHERE worker_id IS NOT NULL AND status = 'active'",
+    'CREATE INDEX idx_expenses_shift ON expenses(shift_id)',
+  ],
 ];
 
 int get schemaVersion => migrations.length;
@@ -132,6 +160,9 @@ Future<void> migrate(Database db, {required String nowIso}) async {
           });
         }
         await t.insert('app_settings', {'key': 'restaurant_name', 'value': 'مطعم الحجي', 'updated_at': nowIso});
+      }
+      if (v == 1) {
+        await t.insert('shifts', {'id': 'shift_initial', 'started_at': nowIso});
       }
     });
     await db.setVersion(v + 1);

@@ -110,7 +110,7 @@ jobs:
       - name: Collect outputs
         run: |
           mkdir -p ../dist
-          cp build/app/outputs/flutter-apk/app-release.apk "../dist/al-hajji-expenses-1.0.0${{ steps.signing.outputs.suffix }}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "../dist/al-hajji-expenses-1.1.0${{ steps.signing.outputs.suffix }}.apk"
           if [ -f build/app/outputs/flutter-apk/app-debug.apk ]; then cp build/app/outputs/flutter-apk/app-debug.apk ../dist/al-hajji-expenses-debug.apk; fi
           ls -la ../dist
 

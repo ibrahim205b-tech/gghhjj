@@ -21,6 +21,8 @@ class BackupService {
   static const tables = [
     'users',
     'expense_categories',
+    'workers',
+    'shifts',
     'expenses',
     'daily_sales',
     'daily_closings',
@@ -94,6 +96,8 @@ class BackupService {
         // Default categories/settings from the fresh migration are replaced by the backup's.
         await t.delete('expense_categories');
         await t.delete('app_settings');
+        // A v2+ backup carries its own shifts; older backups keep the fresh open shift.
+        if (data.containsKey('shifts')) await t.delete('shifts');
         for (final table in tables) {
           final cols = (await t.rawQuery('PRAGMA table_info($table)')).map((r) => r['name'] as String).toSet();
           for (final row in (data[table] as List? ?? const [])) {

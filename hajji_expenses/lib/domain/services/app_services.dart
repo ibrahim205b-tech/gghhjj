@@ -9,6 +9,7 @@ import 'context.dart';
 import 'expense_service.dart';
 import 'sales_service.dart';
 import 'settings_service.dart';
+import 'wage_service.dart';
 
 /// All domain services bound to one open database.
 class AppServices {
@@ -21,6 +22,7 @@ class AppServices {
   late final ReportService reports = ReportService(ctx);
   late final SettingsService settings = SettingsService(ctx);
   late final BackupService backup = BackupService(ctx, db);
+  late final WageService wages = WageService(ctx, expenses);
 
   AppServices(this.db, {Clock clock = const SystemClock(), PinHasher hasher = const PinHasher()})
     : ctx = AppContext(SqliteUnitOfWork(db), clock: clock) {

@@ -129,6 +129,36 @@ void main() {
     });
   }
 
+  testWidgets('workers: تسليم once per shift, تصفير الوردية brings the buttons back', (t) async {
+    final s = await pumpApp(t);
+    await t.runAsync(() async {
+      await s.auth.login((await s.auth.loginChoices()).first.id, adminPin);
+      await s.wages.addWorker('علي', 25000);
+      await s.wages.addWorker('حسن', 20000);
+      s.auth.lock();
+    });
+    await enterPin(t, adminPin);
+    await t.tap(find.text('يوميات العمال'));
+    await settle(t);
+    expect(find.text('تسليم'), findsNWidgets(2));
+    await t.tap(find.text('تسليم').first);
+    await settle(t);
+    await t.tap(find.widgetWithText(FilledButton, 'تسليم').last); // confirm dialog
+    await settle(t, 14);
+    expect(find.text('تم التسليم'), findsOneWidget);
+    expect(find.text('تسليم'), findsOneWidget, reason: 'only the unpaid worker keeps the button');
+    final rows = (await t.runAsync(() => s.db.query('expenses')))!;
+    expect(rows.single['amount'], 25000);
+
+    await t.scrollUntilVisible(find.text('تصفير الوردية الحالية'), 200);
+    await t.tap(find.text('تصفير الوردية الحالية'));
+    await settle(t);
+    await t.tap(find.widgetWithText(FilledButton, 'تصفير'));
+    await settle(t, 14);
+    expect(find.text('تسليم'), findsNWidgets(2), reason: 'new shift: everyone can be paid again');
+    expect(t.takeException(), isNull);
+  });
+
   group('printing', () {
     test('ESC/POS raster and column encodings', () {
       final rgba = Uint8List(8 * 4);

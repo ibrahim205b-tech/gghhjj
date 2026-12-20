@@ -79,4 +79,24 @@ void main() {
     await app.settle(t);
     await shot(t, '6_sales');
   });
+
+  testWidgets('wages', (t) async {
+    final s = await app.pumpApp(t);
+    await t.runAsync(() async {
+      await s.auth.login((await s.auth.loginChoices()).first.id, adminPin);
+      final ali = await s.wages.addWorker('علي كريم', 25000);
+      await s.wages.addWorker('حسن جبار', 20000);
+      await s.wages.addWorker('مصطفى عادل', 20000);
+      await s.wages.addWorker('أبو زينب (الطباخ)', 35000);
+      await s.wages.deliver(ali, requestId: 'w1');
+      s.auth.lock();
+    });
+    await app.enterPin(t, adminPin);
+    await t.tap(find.text('يوميات العمال'));
+    await app.settle(t);
+    await shot(t, '9_wages');
+    await t.tap(find.byIcon(Icons.manage_accounts_rounded));
+    await app.settle(t);
+    await shot(t, '10_workers_settings');
+  });
 }

@@ -17,6 +17,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'backup_screen.dart';
 import 'printer_screen.dart';
+import 'wages_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -58,6 +59,12 @@ class SettingsScreen extends ConsumerWidget {
                 'فئات الصرف',
                 'إضافة، إعادة تسمية، أيقونات، تعطيل',
                 () => open(const CategoriesScreen()),
+              ),
+              tile(
+                Icons.engineering_rounded,
+                'العمال ويومياتهم',
+                'إضافة عامل مع يوميته — زر «تسليم» بدل كتابة المبلغ',
+                () => open(const WorkersSettingsScreen()),
               ),
               tile(
                 Icons.payments_rounded,
@@ -148,7 +155,7 @@ class SettingsScreen extends ConsumerWidget {
             leading: Icon(Icons.info_outline, color: BrandColors.navy),
             title: Text('صرفيات الحجي — Al Hajji Expenses', style: TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(
-              'الإصدار 1.0.0 · يعمل دون إنترنت · البيانات محفوظة على هذا الجهاز فقط\n'
+              'الإصدار 1.1.0 · يعمل دون إنترنت · البيانات محفوظة على هذا الجهاز فقط\n'
               'الخطوط: Tajawal و Noto (SIL Open Font License)',
             ),
             isThreeLine: true,

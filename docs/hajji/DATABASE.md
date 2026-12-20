@@ -17,7 +17,11 @@ SQLite file `alhajji_expenses.db` in the app's private storage. Schema: `hajji_e
 | `daily_sales` | Sales entered per business day | PK `business_date`; `amount >= 0` |
 | `daily_closings` | Reviewed/locked days with frozen totals | PK `business_date`; `locked`; reopen fields |
 | `audit_logs` | Every action with user, time, before/after JSON and reason | triggers: **no UPDATE, no DELETE** |
+| `workers` (v2) | Workers and their fixed daily wage | `daily_wage > 0`; `active` flag |
+| `shifts` (v2) | Wage shifts; one open at a time | unique index on the open shift; closing stores count and total |
 | `app_settings` | Restaurant name, WhatsApp number, currency, auto-lock… | PK `key` |
+
+`expenses` gained `worker_id` and `shift_id` in v2, with a unique index on `(worker_id, shift_id)` for active rows: a worker's wage can be handed over only once per shift.
 
 Indexes: `expenses(business_date, status)`, `expenses(category_id)`, `expenses(title)`, `audit_logs(at)`, `audit_logs(entity, entity_id)`.
 

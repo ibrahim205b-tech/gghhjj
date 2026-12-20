@@ -52,6 +52,74 @@ class ExpenseCategory {
   );
 }
 
+class Worker {
+  final String id;
+  final String name;
+  final int dailyWage;
+  final bool active;
+  final int sortOrder;
+  const Worker({
+    required this.id,
+    required this.name,
+    required this.dailyWage,
+    required this.active,
+    required this.sortOrder,
+  });
+
+  factory Worker.fromRow(Map<String, Object?> r) => Worker(
+    id: r['id'] as String,
+    name: r['name'] as String,
+    dailyWage: r['daily_wage'] as int,
+    active: r['active'] == 1,
+    sortOrder: r['sort_order'] as int,
+  );
+}
+
+class Shift {
+  final String id;
+  final String startedAt;
+  final String? startedByName;
+  final String? closedAt;
+  final int? paidCount;
+  final int? paidTotal;
+  const Shift({
+    required this.id,
+    required this.startedAt,
+    this.startedByName,
+    this.closedAt,
+    this.paidCount,
+    this.paidTotal,
+  });
+
+  bool get isOpen => closedAt == null;
+
+  factory Shift.fromRow(Map<String, Object?> r) => Shift(
+    id: r['id'] as String,
+    startedAt: r['started_at'] as String,
+    startedByName: r['started_by_name'] as String?,
+    closedAt: r['closed_at'] as String?,
+    paidCount: r['paid_count'] as int?,
+    paidTotal: r['paid_total'] as int?,
+  );
+}
+
+/// One worker on the wage board of the current shift.
+class WageRow {
+  final Worker worker;
+  final Expense? payment; // null = not handed over yet in this shift
+  const WageRow(this.worker, this.payment);
+  bool get paid => payment != null;
+}
+
+class WageBoard {
+  final Shift shift;
+  final List<WageRow> rows;
+  const WageBoard(this.shift, this.rows);
+  int get paidCount => rows.where((r) => r.paid).length;
+  int get paidTotal => rows.fold(0, (a, r) => a + (r.payment?.amount ?? 0));
+  int get remainingTotal => rows.where((r) => !r.paid && r.worker.active).fold(0, (a, r) => a + r.worker.dailyWage);
+}
+
 enum ExpenseStatus { active, cancelled }
 
 class Expense {
@@ -71,6 +139,8 @@ class Expense {
   final String? cancelledAt;
   final String? cancelReason;
   final String? updatedAt;
+  final String? workerId;
+  final String? shiftId;
 
   const Expense({
     required this.id,
@@ -89,6 +159,8 @@ class Expense {
     this.cancelledAt,
     this.cancelReason,
     this.updatedAt,
+    this.workerId,
+    this.shiftId,
   });
 
   bool get isCancelled => status == ExpenseStatus.cancelled;
@@ -110,6 +182,8 @@ class Expense {
     cancelledAt: r['cancelled_at'] as String?,
     cancelReason: r['cancel_reason'] as String?,
     updatedAt: r['updated_at'] as String?,
+    workerId: r['worker_id'] as String?,
+    shiftId: r['shift_id'] as String?,
   );
 
   Map<String, Object?> toAuditJson() => {
@@ -200,6 +274,10 @@ class AuditEntry {
     'user.update': 'تعديل مستخدم',
     'user.pin': 'تغيير رمز PIN',
     'settings.update': 'تعديل الإعدادات',
+    'worker.create': 'إضافة عامل',
+    'worker.update': 'تعديل عامل',
+    'wage.deliver': 'تسليم يومية',
+    'shift.reset': 'تصفير الوردية',
     'backup.create': 'نسخة احتياطية',
     'backup.restore': 'استعادة نسخة احتياطية',
   };

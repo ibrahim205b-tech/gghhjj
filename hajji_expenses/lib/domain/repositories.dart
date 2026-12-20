@@ -60,6 +60,23 @@ abstract class SalesRepository {
   Future<void> updateClosing(String date, Map<String, Object?> changes);
 }
 
+abstract class WorkerRepository {
+  Future<List<Worker>> all({bool includeInactive = false});
+  Future<Worker?> byId(String id);
+  Future<void> insert(Map<String, Object?> row);
+  Future<void> update(String id, Map<String, Object?> changes);
+}
+
+abstract class ShiftRepository {
+  Future<Shift?> current();
+  Future<void> insert(Map<String, Object?> row);
+  Future<void> update(String id, Map<String, Object?> changes);
+  Future<List<Shift>> history({int limit = 30});
+
+  /// Active wage payments made in a shift.
+  Future<List<Expense>> wagePayments(String shiftId);
+}
+
 abstract class AuditRepository {
   Future<void> add(Map<String, Object?> row);
   Future<List<AuditEntry>> list({String? entityId, int limit = 300});
@@ -79,6 +96,8 @@ class Repos {
   final SalesRepository sales;
   final AuditRepository audit;
   final SettingsRepository settings;
+  final WorkerRepository workers;
+  final ShiftRepository shifts;
   const Repos({
     required this.users,
     required this.categories,
@@ -86,6 +105,8 @@ class Repos {
     required this.sales,
     required this.audit,
     required this.settings,
+    required this.workers,
+    required this.shifts,
   });
 }
 

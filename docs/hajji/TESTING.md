@@ -2,7 +2,7 @@
 
 ```bash
 cd hajji_expenses
-flutter test                                   # 33 tests
+flutter test                                   # 41 tests
 flutter test tool/screenshots_test.dart --update-goldens   # screenshots in docs/hajji/screenshots
 ```
 All tests use throw-away in-memory (or temporary-file) SQLite databases with test data only.
@@ -20,6 +20,8 @@ All tests use throw-away in-memory (or temporary-file) SQLite databases with tes
 | 9. WhatsApp sharing | `WhatsApp message contains all required fields` (message content). Opening WhatsApp itself needs a real phone | ✅ / needs device |
 | 10. Unavailable printers | `unavailable printers give clear Arabic errors` | ✅ |
 | 11. Backup and restore | `backup verifies checksum and restores identical data…` | ✅ |
+
+Workers & shifts (v1.1): once-per-shift handover, idempotent tap, reset by manager only, cancelled payment frees the worker, DB unique index, wage changes apply to future only, **upgrade of an existing v1 database without data loss**, backup/restore of workers and shifts, and the full widget flow (تسليم → تم التسليم → تصفير).
 
 Also covered: Iraqi money formatting and Arabic-digit input, Baghdad midnight boundary, PIN rules/hashing/lockout, duplicate submission, invalid amounts, DB-level protection (no delete, immutable origin fields, immutable audit log), category lifecycle, employee permission limits, last-admin protection, day lock/reopen with audit, ESC/POS encodings (raster bands, column mode), first-run setup, PIN screen, every tab on phone and tablet sizes.
 

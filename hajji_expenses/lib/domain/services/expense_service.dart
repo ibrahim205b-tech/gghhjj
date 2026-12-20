@@ -70,6 +70,28 @@ class ExpenseService {
     );
   }
 
+  /// Hands over a worker's daily wage for the current shift (internal: use
+  /// [WageService.deliver], which enforces the once-per-shift rule).
+  Future<Expense> registerWage({
+    required String requestId,
+    required Worker worker,
+    required String shiftId,
+    String? lockedDayReason,
+  }) async {
+    final cat = await ctx.uow.repos.categories.byId('cat_workers');
+    return _register(
+      requestId: requestId,
+      categoryId: cat?.id,
+      title: 'يومية: ${worker.name}',
+      amount: worker.dailyWage,
+      notes: null,
+      isCustom: false,
+      reason: lockedDayReason,
+      workerId: worker.id,
+      shiftId: shiftId,
+    );
+  }
+
   /// "إضافة صرف جديد": free expense name with optional category.
   Future<Expense> registerCustom({
     required String requestId,
@@ -105,6 +127,8 @@ class ExpenseService {
     required String? notes,
     required bool isCustom,
     String? reason,
+    String? workerId,
+    String? shiftId,
   }) async {
     final user = ctx.requireUser();
     _validateAmount(amount);
@@ -129,6 +153,8 @@ class ExpenseService {
         'business_date': date,
         'created_at': now.toIso8601String(),
         'created_by': user.id,
+        'worker_id': workerId,
+        'shift_id': shiftId,
       };
       await r.expenses.insert(row);
       await ctx.audit(
