@@ -23,6 +23,7 @@ class AppSettings {
   final AfterSaveAction afterSave;
   final bool notifyOnCancel;
   final String? cloudBackendUrl; // optional server for automatic WhatsApp Cloud API
+  final int dayStartHour; // working day starts at this Baghdad hour
   const AppSettings({
     required this.restaurantName,
     required this.logoPath,
@@ -33,6 +34,7 @@ class AppSettings {
     required this.afterSave,
     required this.notifyOnCancel,
     required this.cloudBackendUrl,
+    required this.dayStartHour,
   });
 }
 
@@ -52,9 +54,31 @@ class SettingsService {
       afterSave: AfterSaveAction.values.firstWhere((a) => a.name == m['after_save'], orElse: () => AfterSaveAction.ask),
       notifyOnCancel: m['notify_on_cancel'] != '0',
       cloudBackendUrl: m['cloud_backend_url'],
+      dayStartHour: (int.tryParse(m['day_start_hour'] ?? '') ?? 0).clamp(0, 12),
     );
     currencyStyle = s.currency;
+    ctx.dayStartHour = s.dayStartHour;
     return s;
+  }
+
+  /// Changes when the working day starts and re-assigns existing expenses
+  /// (locked days are left untouched). Returns how many expenses moved.
+  Future<int> setDayStartHour(int hour) async {
+    ctx.requireAdmin('الإعدادات للمدير فقط.');
+    if (hour < 0 || hour > 12) throw invalid('اختر ساعة بين 12 منتصف الليل و 12 ظهراً.');
+    var moved = 0;
+    await ctx.uow.transaction((r) async {
+      await r.settings.set('day_start_hour', '$hour', ctx.nowIso);
+      moved = await r.expenses.recomputeBusinessDates(hour);
+      await ctx.audit(
+        r,
+        'day.start_hour',
+        entity: 'app_settings',
+        after: {'day_start_hour': hour, 'expenses_moved': moved},
+      );
+    });
+    await load();
+    return moved;
   }
 
   /// Normalises an Iraqi mobile number to international digits (964…).

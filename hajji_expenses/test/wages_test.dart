@@ -161,6 +161,7 @@ void main() {
     db = await openAppDatabase(databaseFactoryFfi, path, nowIso: now);
     expect(await db.getVersion(), schemaVersion);
     final s = AppServices(db, hasher: fastHasher);
+    expect((await s.settings.load()).dayStartHour, 6);
     await s.auth.login('u1', adminPin);
     expect((await s.expenses.byId('e1'))!.amount, 60000);
     final w = await s.wages.addWorker('علي', 25000);

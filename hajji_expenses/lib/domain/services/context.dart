@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:uuid/uuid.dart';
 
 import '../../core/clock.dart';
+import '../../core/format.dart';
 import '../../core/errors.dart';
 import '../models.dart';
 import '../repositories.dart';
@@ -15,6 +16,11 @@ class AppContext {
   final UnitOfWork uow;
   final Clock clock;
   AppUser? currentUser;
+
+  /// Hour (Baghdad) when a working day starts; loaded from settings.
+  int dayStartHour = 0;
+
+  String businessToday() => businessDate(clock.nowUtc(), startHour: dayStartHour);
   AppContext(this.uow, {this.clock = const SystemClock()});
 
   String get nowIso => clock.nowUtc().toIso8601String();

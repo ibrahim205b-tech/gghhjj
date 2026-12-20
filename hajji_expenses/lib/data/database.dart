@@ -1,5 +1,7 @@
 import 'package:sqflite_common/sqlite_api.dart';
 
+import '../core/format.dart';
+
 /// Versioned schema. Each entry upgrades from the previous version inside a
 /// transaction. Never edit a released migration: add a new one.
 final List<List<String>> migrations = [
@@ -124,9 +126,31 @@ final List<List<String>> migrations = [
         "WHERE worker_id IS NOT NULL AND status = 'active'",
     'CREATE INDEX idx_expenses_shift ON expenses(shift_id)',
   ],
+  // v3 — working day starts at a configurable hour (default 06:00); data
+  // updated in Dart below.
+  <String>[],
 ];
 
 int get schemaVersion => migrations.length;
+
+/// Re-assigns the working day of every expense from its timestamp using
+/// [startHour]. Expenses on locked (reviewed) days are never moved, in
+/// either direction. Returns how many expenses changed day.
+Future<int> recomputeBusinessDates(DatabaseExecutor t, int startHour) async {
+  final locked = {
+    for (final r in await t.query('daily_closings', columns: ['business_date'], where: 'locked = 1'))
+      r['business_date'] as String,
+  };
+  var changed = 0;
+  for (final r in await t.query('expenses', columns: ['id', 'created_at', 'business_date'])) {
+    final old = r['business_date'] as String;
+    final now = businessDate(DateTime.parse(r['created_at'] as String), startHour: startHour);
+    if (now == old || locked.contains(old) || locked.contains(now)) continue;
+    await t.update('expenses', {'business_date': now}, where: 'id = ?', whereArgs: [r['id']]);
+    changed++;
+  }
+  return changed;
+}
 
 /// The six essential categories, created on first run.
 const defaultCategories = <(String, String, String)>[
@@ -163,6 +187,25 @@ Future<void> migrate(Database db, {required String nowIso}) async {
       }
       if (v == 1) {
         await t.insert('shifts', {'id': 'shift_initial', 'started_at': nowIso});
+      }
+      if (v == 2) {
+        const startHour = 6;
+        await t.insert('app_settings', {
+          'key': 'day_start_hour',
+          'value': '$startHour',
+          'updated_at': nowIso,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+        final moved = await recomputeBusinessDates(t, startHour);
+        // Only an existing installation needs a trace of the automatic change.
+        if (current > 0) {
+          await t.insert('audit_logs', {
+            'at': nowIso,
+            'action': 'day.start_hour',
+            'entity': 'app_settings',
+            'after_json': '{"day_start_hour":$startHour,"expenses_moved":$moved}',
+            'reason': 'ترقية: يوم العمل يبدأ 6 صباحاً',
+          });
+        }
       }
     });
     await db.setVersion(v + 1);

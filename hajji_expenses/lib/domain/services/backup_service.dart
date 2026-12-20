@@ -106,6 +106,19 @@ class BackupService {
           }
         }
       });
+      // Backups made before v3 have no working-day setting: apply the same
+      // default as the upgrade (06:00) and re-assign their days.
+      final hasStart = await fresh.query('app_settings', where: "key = 'day_start_hour'");
+      if (hasStart.isEmpty) {
+        await fresh.transaction((t) async {
+          await t.insert('app_settings', {
+            'key': 'day_start_hour',
+            'value': '6',
+            'updated_at': DateTime.now().toUtc().toIso8601String(),
+          });
+          await recomputeBusinessDates(t, 6);
+        });
+      }
       final fk = await fresh.rawQuery('PRAGMA foreign_key_check');
       if (fk.isNotEmpty) throw const AppException('BAD_BACKUP', 'النسخة تحتوي على سجلات غير مترابطة.');
       final ok = await fresh.rawQuery('PRAGMA integrity_check');

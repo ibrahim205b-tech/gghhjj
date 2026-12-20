@@ -13,11 +13,20 @@ DateTime toBaghdad(DateTime utc) => utc.toUtc().add(baghdadOffset);
 
 String _two(int v) => v.toString().padLeft(2, '0');
 
-/// Business date (YYYY-MM-DD) in Baghdad for a UTC instant.
-String businessDate(DateTime utc) {
+/// Calendar date (YYYY-MM-DD) in Baghdad for a UTC instant.
+String calendarDate(DateTime utc) {
   final b = toBaghdad(utc);
   return '${b.year}-${_two(b.month)}-${_two(b.day)}';
 }
+
+/// Working day (YYYY-MM-DD) an instant belongs to. Restaurants work past
+/// midnight, so a day starts at [startHour] (e.g. 6 = 06:00 Baghdad): an
+/// expense at 01:30 still counts for the previous evening's working day.
+String businessDate(DateTime utc, {int startHour = 0}) =>
+    calendarDate(utc.subtract(Duration(hours: startHour.clamp(0, 12))));
+
+/// Arabic label for a day-start hour: 0 → "12 منتصف الليل", 6 → "6 صباحاً".
+String dayStartLabel(int h) => h == 0 ? '12 منتصف الليل' : (h < 5 ? '$h بعد منتصف الليل' : '$h صباحاً');
 
 /// Shifts a YYYY-MM-DD date by [days].
 String addDays(String ymd, int days) {
@@ -80,7 +89,7 @@ String money(int amount, {bool symbol = true}) =>
     symbol ? '${groupDigits(amount)} ${currencyStyle.symbol}' : groupDigits(amount);
 
 /// "2026-12-20" from a UTC ISO timestamp, in Baghdad time.
-String displayDate(String utcIso) => businessDate(DateTime.parse(utcIso));
+String displayDate(String utcIso) => calendarDate(DateTime.parse(utcIso));
 
 /// "03:45 م" — 12-hour Arabic time, in Baghdad.
 String displayTime(String utcIso) {

@@ -1,6 +1,7 @@
 import 'package:sqflite_common/sqlite_api.dart';
 
 import '../domain/models.dart';
+import 'database.dart' as db_schema;
 import '../domain/repositories.dart';
 
 class SqliteUnitOfWork implements UnitOfWork {
@@ -115,6 +116,9 @@ class _Expenses implements ExpenseRepository {
       ex.update('expenses', changes, where: 'id = ?', whereArgs: [id]);
 
   @override
+  Future<int> recomputeBusinessDates(int startHour) => db_schema.recomputeBusinessDates(ex, startHour);
+
+  @override
   Future<List<Expense>> query(ExpenseQuery q) async {
     final w = <String>[];
     final a = <Object?>[];
@@ -174,6 +178,9 @@ class _Sales implements SalesRepository {
       await ex.update('daily_sales', u, where: 'business_date = ?', whereArgs: [row['business_date']]);
     }
   }
+
+  @override
+  Future<void> delete(String date) => ex.delete('daily_sales', where: 'business_date = ?', whereArgs: [date]);
 
   @override
   Future<List<DailySales>> range(String from, String to) async => (await ex.query(

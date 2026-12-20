@@ -101,6 +101,14 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
                       icon: const Icon(Icons.edit_note_rounded),
                       label: Text(d.salesEntered ? 'تعديل المبيعات' : 'إدخال مبيعات اليوم'),
                     ),
+                    if (d.salesEntered) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: () => _moveSales(context, d),
+                        icon: const Icon(Icons.drive_file_move_rtl_outlined),
+                        label: const Text('نقل المبيعات إلى يوم آخر'),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -245,6 +253,37 @@ class _SalesScreenState extends ConsumerState<SalesScreen> {
         );
       },
     );
+  }
+
+  Future<void> _moveSales(BuildContext context, DayBalance d) async {
+    final st = ref.read(appProvider);
+    final today = st.services.sales.today;
+    final p = await showDatePicker(
+      context: context,
+      helpText: 'نقل مبيعات ${d.date} إلى يوم:',
+      firstDate: DateTime(2024),
+      lastDate: DateTime.parse(today),
+      initialDate: DateTime.parse(addDays(d.date, d.date == today ? -1 : 1)).isAfter(DateTime.parse(today))
+          ? DateTime.parse(today)
+          : DateTime.parse(addDays(d.date, d.date == today ? -1 : 1)),
+    );
+    if (p == null || !context.mounted) return;
+    final to = '${p.year}-${p.month.toString().padLeft(2, '0')}-${p.day.toString().padLeft(2, '0')}';
+    if (!await confirmDialog(context, 'نقل المبيعات', 'نقل ${money(d.sales)} من ${d.date} إلى $to؟', ok: 'نقل')) return;
+    if (!context.mounted) return;
+    String? reason;
+    final locked = d.locked || ((await st.services.sales.day(to)).locked);
+    if (locked) {
+      if (!context.mounted) return;
+      reason = await askReason(context, 'يوم مُقفل', hint: 'سبب النقل');
+      if (reason == null) return;
+    }
+    if (!context.mounted) return;
+    final ok = await guard(context, () async {
+      await st.services.sales.moveSales(d.date, to, reason: reason);
+      await ref.read(appProvider.notifier).changed();
+    }, success: 'تم نقل المبيعات إلى $to');
+    if (ok && mounted) setState(() => _date = to);
   }
 
   String _diff(int v) => '${v >= 0 ? '+' : '−'}${groupDigits(v.abs())}';

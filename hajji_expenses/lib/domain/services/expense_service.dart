@@ -136,7 +136,7 @@ class ExpenseService {
     final existing = await ctx.uow.repos.expenses.byRequestId(requestId);
     if (existing != null) return existing; // double tap / retry: same result, no duplicate
     final now = ctx.clock.nowUtc();
-    final date = businessDate(now);
+    final date = businessDate(now, startHour: ctx.dayStartHour);
     final id = newId();
     await ctx.uow.transaction((r) async {
       await _checkDayOpen(r, date, user, reason);

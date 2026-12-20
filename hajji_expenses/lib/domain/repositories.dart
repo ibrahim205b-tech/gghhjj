@@ -49,11 +49,15 @@ abstract class ExpenseRepository {
   Future<void> insert(Map<String, Object?> row);
   Future<void> update(String id, Map<String, Object?> changes);
   Future<List<Expense>> query(ExpenseQuery q);
+
+  /// Re-assigns working days from timestamps (locked days untouched).
+  Future<int> recomputeBusinessDates(int startHour);
 }
 
 abstract class SalesRepository {
   Future<DailySales?> byDate(String date);
   Future<void> upsert(Map<String, Object?> row);
+  Future<void> delete(String date);
   Future<List<DailySales>> range(String from, String to);
   Future<DailyClosing?> closing(String date);
   Future<void> saveClosing(Map<String, Object?> row);

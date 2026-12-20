@@ -5,7 +5,7 @@ SQLite file `alhajji_expenses.db` in the app's private storage. Schema: `hajji_e
 ## Conventions
 - Money: `INTEGER` whole Iraqi dinars. No floating point.
 - Timestamps: UTC ISO-8601 strings (`created_at`, …). Displayed in Baghdad time (fixed UTC+03:00, Iraq has no DST).
-- `business_date`: the Baghdad calendar day (YYYY-MM-DD) of the expense; used for daily totals so an expense at 00:10 belongs to the new day.
+- `business_date`: the **working day** of the expense. A working day starts at `app_settings.day_start_hour` (default 6 since schema v3), so an expense at 01:30 belongs to the previous evening. Receipts still show the real calendar date and time. Changing the hour re-assigns past expenses except on locked days.
 - IDs: UUID v4 text. Expenses also have a sequential `receipt_no` printed on receipts.
 
 ## Tables

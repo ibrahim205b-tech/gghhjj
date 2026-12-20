@@ -29,9 +29,11 @@ void main() {
       expect(parseAmount(''), isNull);
     });
 
-    test('Baghdad business date crosses midnight at 21:00 UTC', () {
+    test('Baghdad dates: calendar midnight at 21:00 UTC; working day by start hour', () {
       expect(businessDate(DateTime.utc(2026, 12, 20, 20, 59)), '2026-12-20');
       expect(businessDate(DateTime.utc(2026, 12, 20, 21, 0)), '2026-12-21');
+      expect(businessDate(DateTime.utc(2026, 12, 20, 22, 30), startHour: 6), '2026-12-20'); // 01:30
+      expect(businessDate(DateTime.utc(2026, 12, 21, 3, 0), startHour: 6), '2026-12-21'); // 06:00
       expect(displayTime(DateTime.utc(2026, 12, 20, 12, 5).toIso8601String()), '03:05 م');
       expect(displayTime(DateTime.utc(2026, 12, 20, 6, 30).toIso8601String()), '09:30 ص');
       expect(weekStart('2026-12-24'), '2026-12-19'); // Thursday -> Saturday
@@ -179,13 +181,43 @@ void main() {
       expect(st.byCategory.first.name, 'يوميات العمال');
     });
 
-    test('expenses after midnight Baghdad belong to the next day', () async {
+    test('working past midnight: day starts at 6 AM by default', () async {
       final f = await setup(now: baghdad(2026, 12, 20, 23, 50));
+      expect(f.s.ctx.dayStartHour, 6);
       await f.s.expenses.registerCategory(requestId: 'late', categoryId: 'cat_gas', amount: 1000);
-      f.clock.advance(const Duration(minutes: 20));
-      await f.s.expenses.registerCategory(requestId: 'early', categoryId: 'cat_gas', amount: 2000);
-      expect((await f.s.sales.day('2026-12-20')).expenses, 1000);
-      expect((await f.s.sales.day('2026-12-21')).expenses, 2000);
+      f.clock.advance(const Duration(hours: 2)); // 01:50 on the 21st
+      final night = await f.s.expenses.registerCategory(requestId: 'night', categoryId: 'cat_gas', amount: 2000);
+      expect(night.businessDate, '2026-12-20', reason: 'still the same working night');
+      expect(displayDate(night.createdAt), '2026-12-21', reason: 'receipt keeps the real calendar date');
+      expect(f.s.sales.today, '2026-12-20');
+      expect((await f.s.sales.day('2026-12-20')).expenses, 3000);
+      f.clock.advance(const Duration(hours: 5)); // 06:50 → new working day
+      expect(f.s.sales.today, '2026-12-21');
+    });
+
+    test('changing the day start re-assigns past expenses (not locked days)', () async {
+      final f = await setup(now: baghdad(2026, 12, 21, 1, 30));
+      await f.s.settings.setDayStartHour(0);
+      final e = await f.s.expenses.registerCategory(requestId: 'a', categoryId: 'cat_gas', amount: 5000);
+      expect(e.businessDate, '2026-12-21');
+      final moved = await f.s.settings.setDayStartHour(6);
+      expect(moved, 1);
+      expect((await f.s.expenses.byId(e.id))!.businessDate, '2026-12-20');
+      await f.s.sales.closeDay('2026-12-20');
+      expect(await f.s.settings.setDayStartHour(0), 0, reason: 'locked day is never changed');
+      expect((await f.s.expenses.byId(e.id))!.businessDate, '2026-12-20');
+    });
+
+    test('moving sales entered under the wrong date', () async {
+      final f = await setup(now: baghdad(2026, 12, 21, 12));
+      await f.s.sales.setSales('2026-12-21', 900000);
+      await f.s.sales.moveSales('2026-12-21', '2026-12-20');
+      expect((await f.s.sales.day('2026-12-20')).sales, 900000);
+      expect((await f.s.sales.day('2026-12-21')).salesEntered, isFalse);
+      await f.s.sales.setSales('2026-12-21', 100);
+      await expectLater(f.s.sales.moveSales('2026-12-21', '2026-12-20'), throwsCode('TARGET_HAS_SALES'));
+      final log = await f.s.ctx.uow.repos.audit.list();
+      expect(log.any((l) => l.action == 'sales.move'), isTrue);
     });
   });
 

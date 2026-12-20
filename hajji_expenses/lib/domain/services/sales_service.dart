@@ -9,7 +9,7 @@ class SalesService {
   final AppContext ctx;
   SalesService(this.ctx);
 
-  String get today => businessDate(ctx.clock.nowUtc());
+  String get today => ctx.businessToday();
 
   Future<DayBalance> day(String date, [Repos? repos]) async {
     final r = repos ?? ctx.uow.repos;
@@ -63,6 +63,59 @@ class SalesService {
         entityId: date,
         before: before == null ? null : {'amount': before.amount},
         after: {'amount': amount},
+        reason: reason,
+      );
+    });
+  }
+
+  /// Moves sales entered under the wrong date to the right working day.
+  Future<void> moveSales(String from, String to, {String? reason}) async {
+    final user = ctx.requireUser();
+    if (from == to) throw invalid('اختر يوماً مختلفاً.');
+    if (to.compareTo(today) > 0) throw invalid('لا يمكن النقل إلى تاريخ مستقبلي.');
+    final src = await ctx.uow.repos.sales.byDate(from);
+    if (src == null) throw invalid('لا توجد مبيعات مسجلة في $from.');
+    final dst = await ctx.uow.repos.sales.byDate(to);
+    if (dst != null) {
+      throw AppException(
+        'TARGET_HAS_SALES',
+        'يوجد مبيعات مسجلة ليوم $to (${dst.amount}). عدّلها من ذلك اليوم بدلاً من النقل.',
+      );
+    }
+    for (final d in [from, to]) {
+      final c = await ctx.uow.repos.sales.closing(d);
+      if (c != null && c.locked) {
+        if (!user.isAdmin) throw AppException('DAY_LOCKED', 'اليوم $d مُقفل. النقل يحتاج موافقة المدير.');
+        if (reason == null || reason.trim().length < 3) {
+          throw const AppException('REASON_REQUIRED', 'يوم مُقفل: اكتب السبب.');
+        }
+      }
+    }
+    await ctx.uow.transaction((r) async {
+      await r.sales.upsert({
+        'business_date': to,
+        'amount': src.amount,
+        'notes': src.notes,
+        'created_at': ctx.nowIso,
+        'created_by': user.id,
+        'updated_at': ctx.nowIso,
+        'updated_by': user.id,
+      });
+      await r.sales.delete(from);
+      for (final d in [from, to]) {
+        final c = await r.sales.closing(d);
+        if (c != null) {
+          final amount = d == to ? src.amount : 0;
+          await r.sales.updateClosing(d, {'sales': amount, 'balance': amount - c.expenses});
+        }
+      }
+      await ctx.audit(
+        r,
+        'sales.move',
+        entity: 'daily_sales',
+        entityId: to,
+        before: {'date': from, 'amount': src.amount},
+        after: {'date': to, 'amount': src.amount},
         reason: reason,
       );
     });

@@ -33,6 +33,7 @@ Future<Fx> setup({DateTime? now, Database? db}) async {
   final clock = FixedClock(now ?? baghdad(2026, 12, 20));
   final database = db ?? await memoryDb(clock.nowUtc().toIso8601String());
   final s = AppServices(database, clock: clock, hasher: fastHasher);
+  await s.settings.load();
   final admin = await s.auth.createFirstAdmin('الحجي أبو علي', adminPin);
   final emp = await s.auth.createUser('حسين الكاشير', Role.employee, employeePin);
   return Fx(s, clock, admin.id, emp);

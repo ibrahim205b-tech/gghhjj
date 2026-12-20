@@ -67,6 +67,12 @@ class SettingsScreen extends ConsumerWidget {
                 () => open(const WorkersSettingsScreen()),
               ),
               tile(
+                Icons.nightlight_round,
+                'بداية يوم العمل',
+                'اليوم يبدأ الساعة ${dayStartLabel(s.dayStartHour)} — ما يُسجل قبلها يُحسب على الليلة السابقة',
+                () => _dayStart(context, ref),
+              ),
+              tile(
                 Icons.payments_rounded,
                 'العملة',
                 'طريقة عرض الدينار: ${s.currency.symbol}',
@@ -155,7 +161,7 @@ class SettingsScreen extends ConsumerWidget {
             leading: Icon(Icons.info_outline, color: BrandColors.navy),
             title: Text('صرفيات الحجي — Al Hajji Expenses', style: TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(
-              'الإصدار 1.1.0 · يعمل دون إنترنت · البيانات محفوظة على هذا الجهاز فقط\n'
+              'الإصدار 1.2.0 · يعمل دون إنترنت · البيانات محفوظة على هذا الجهاز فقط\n'
               'الخطوط: Tajawal و Noto (SIL Open Font License)',
             ),
             isThreeLine: true,
@@ -243,6 +249,51 @@ class SettingsScreen extends ConsumerWidget {
       await ref.read(appProvider).services.settings.save({'after_save': v.name});
       await ref.read(appProvider.notifier).changed(reloadSettings: true);
     });
+  }
+
+  Future<void> _dayStart(BuildContext context, WidgetRef ref) async {
+    final current = ref.read(appProvider).settings.dayStartHour;
+    final v = await showDialog<int>(
+      context: context,
+      builder: (c) => SimpleDialog(
+        title: const Text('متى يبدأ يوم العمل؟'),
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: Text(
+              'إذا كنتم تغلقون بعد منتصف الليل اختر ساعة بعد الإغلاق. مثال: 6 صباحاً = كل ما يُسجل حتى 5:59 فجراً '
+              'يُحسب على ليلة العمل السابقة.',
+              style: TextStyle(fontSize: 12.5, color: BrandColors.muted),
+            ),
+          ),
+          for (final h in [0, 2, 3, 4, 5, 6, 7, 8])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(c, h),
+              child: Row(
+                children: [
+                  Expanded(child: Text(dayStartLabel(h))),
+                  if (h == current) const Icon(Icons.check, color: BrandColors.success),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (v == null || v == current || !context.mounted) return;
+    final ok = await confirmDialog(
+      context,
+      'تغيير بداية يوم العمل',
+      'سيبدأ يوم العمل الساعة ${dayStartLabel(v)}، ويُعاد حساب يوم الصرفيات المسجلة سابقاً حسب وقتها '
+          '(الأيام المُقفلة لا تتغير).',
+      ok: 'تطبيق',
+    );
+    if (!ok || !context.mounted) return;
+    var moved = 0;
+    await guard(context, () async {
+      moved = await ref.read(appProvider).services.settings.setDayStartHour(v);
+      await ref.read(appProvider.notifier).changed(reloadSettings: true);
+    });
+    if (context.mounted) showSuccess(context, 'تم. أُعيد احتساب $moved صرفية على يوم عملها الصحيح.');
   }
 
   Future<void> _autoLock(BuildContext context, WidgetRef ref) async {
