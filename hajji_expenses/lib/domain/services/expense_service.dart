@@ -60,8 +60,14 @@ class ExpenseService {
     final cat = await ctx.uow.repos.categories.byId(categoryId);
     if (cat == null || !cat.active) throw invalid('الفئة غير موجودة أو معطلة.');
     return _register(
-        requestId: requestId, categoryId: cat.id, title: cat.name, amount: amount, notes: notes,
-        isCustom: false, reason: lockedDayReason);
+      requestId: requestId,
+      categoryId: cat.id,
+      title: cat.name,
+      amount: amount,
+      notes: notes,
+      isCustom: false,
+      reason: lockedDayReason,
+    );
   }
 
   /// "إضافة صرف جديد": free expense name with optional category.
@@ -81,8 +87,14 @@ class ExpenseService {
       if (cat == null) throw invalid('الفئة غير موجودة.');
     }
     return _register(
-        requestId: requestId, categoryId: categoryId, title: name, amount: amount, notes: notes,
-        isCustom: true, reason: lockedDayReason);
+      requestId: requestId,
+      categoryId: categoryId,
+      title: name,
+      amount: amount,
+      notes: notes,
+      isCustom: true,
+      reason: lockedDayReason,
+    );
   }
 
   Future<Expense> _register({
@@ -119,8 +131,14 @@ class ExpenseService {
         'created_by': user.id,
       };
       await r.expenses.insert(row);
-      await ctx.audit(r, 'expense.create', entity: 'expenses', entityId: id,
-          after: {'title': title, 'amount': amount, 'notes': cleanNotes}, reason: reason);
+      await ctx.audit(
+        r,
+        'expense.create',
+        entity: 'expenses',
+        entityId: id,
+        after: {'title': title, 'amount': amount, 'notes': cleanNotes},
+        reason: reason,
+      );
       await _refreshClosing(r, date);
     });
     return (await ctx.uow.repos.expenses.byId(id))!;
@@ -128,7 +146,14 @@ class ExpenseService {
 
   /// Administrator edit. The original date, time, author and receipt number
   /// are preserved; the previous values are kept in the audit log.
-  Future<Expense> edit(String id, {int? amount, String? title, String? categoryId, String? notes, required String reason}) async {
+  Future<Expense> edit(
+    String id, {
+    int? amount,
+    String? title,
+    String? categoryId,
+    String? notes,
+    required String reason,
+  }) async {
     final admin = ctx.requireAdmin('تعديل الصرفيات للمدير فقط.');
     if (reason.trim().length < 3) throw invalid('اكتب سبب التعديل.');
     final before = await ctx.uow.repos.expenses.byId(id);
@@ -143,9 +168,9 @@ class ExpenseService {
       if (!before.isCustom) newTitle ??= cat.name;
     }
     final changes = <String, Object?>{
-      if (amount != null) 'amount': amount,
-      if (newTitle != null) 'title': newTitle,
-      if (categoryId != null) 'category_id': categoryId,
+      'amount': ?amount,
+      'title': ?newTitle,
+      'category_id': ?categoryId,
       if (notes != null) 'notes': notes.trim().isEmpty ? null : notes.trim(),
       'updated_at': ctx.nowIso,
       'updated_by': admin.id,
@@ -154,8 +179,15 @@ class ExpenseService {
       await _checkDayOpen(r, before.businessDate, admin, reason);
       await r.expenses.update(id, changes);
       final after = await r.expenses.byId(id);
-      await ctx.audit(r, 'expense.edit', entity: 'expenses', entityId: id,
-          before: before.toAuditJson(), after: after!.toAuditJson(), reason: reason.trim());
+      await ctx.audit(
+        r,
+        'expense.edit',
+        entity: 'expenses',
+        entityId: id,
+        before: before.toAuditJson(),
+        after: after!.toAuditJson(),
+        reason: reason.trim(),
+      );
       await _refreshClosing(r, before.businessDate);
     });
     return (await ctx.uow.repos.expenses.byId(id))!;
@@ -172,10 +204,20 @@ class ExpenseService {
     await ctx.uow.transaction((r) async {
       await _checkDayOpen(r, before.businessDate, admin, reason);
       await r.expenses.update(id, {
-        'status': 'cancelled', 'cancelled_at': ctx.nowIso, 'cancelled_by': admin.id, 'cancel_reason': reason.trim(),
+        'status': 'cancelled',
+        'cancelled_at': ctx.nowIso,
+        'cancelled_by': admin.id,
+        'cancel_reason': reason.trim(),
       });
-      await ctx.audit(r, 'expense.cancel', entity: 'expenses', entityId: id,
-          before: before.toAuditJson(), after: {'status': 'cancelled'}, reason: reason.trim());
+      await ctx.audit(
+        r,
+        'expense.cancel',
+        entity: 'expenses',
+        entityId: id,
+        before: before.toAuditJson(),
+        after: {'status': 'cancelled'},
+        reason: reason.trim(),
+      );
       await _refreshClosing(r, before.businessDate);
     });
   }
@@ -196,9 +238,22 @@ class CategoryService {
   CategoryService(this.ctx);
 
   static const icons = <String, String>{
-    'workers': 'عمال', 'bread': 'خبز', 'bakery': 'مخبز', 'gas': 'غاز', 'meat': 'لحم', 'chicken': 'دجاج',
-    'vegetables': 'خضار', 'oil': 'زيت', 'water': 'ماء', 'cleaning': 'تنظيف', 'transport': 'نقل',
-    'electricity': 'كهرباء', 'rent': 'إيجار', 'maintenance': 'صيانة', 'shopping': 'مشتريات', 'receipt': 'عام',
+    'workers': 'عمال',
+    'bread': 'خبز',
+    'bakery': 'مخبز',
+    'gas': 'غاز',
+    'meat': 'لحم',
+    'chicken': 'دجاج',
+    'vegetables': 'خضار',
+    'oil': 'زيت',
+    'water': 'ماء',
+    'cleaning': 'تنظيف',
+    'transport': 'نقل',
+    'electricity': 'كهرباء',
+    'rent': 'إيجار',
+    'maintenance': 'صيانة',
+    'shopping': 'مشتريات',
+    'receipt': 'عام',
   };
 
   Future<List<ExpenseCategory>> list({bool includeInactive = false}) =>
@@ -213,10 +268,20 @@ class CategoryService {
     final count = (await ctx.uow.repos.categories.all(includeInactive: true)).length;
     await ctx.uow.transaction((r) async {
       await r.categories.insert({
-        'id': id, 'name': n, 'icon': icons.containsKey(icon) ? icon : 'receipt', 'sort_order': count,
-        'created_at': ctx.nowIso, 'updated_at': ctx.nowIso,
+        'id': id,
+        'name': n,
+        'icon': icons.containsKey(icon) ? icon : 'receipt',
+        'sort_order': count,
+        'created_at': ctx.nowIso,
+        'updated_at': ctx.nowIso,
       });
-      await ctx.audit(r, 'category.create', entity: 'expense_categories', entityId: id, after: {'name': n, 'icon': icon});
+      await ctx.audit(
+        r,
+        'category.create',
+        entity: 'expense_categories',
+        entityId: id,
+        after: {'name': n, 'icon': icon},
+      );
     });
     return id;
   }
@@ -232,15 +297,21 @@ class CategoryService {
       if (dup != null && dup.id != id) throw invalid('توجد فئة بنفس الاسم.');
     }
     final changes = <String, Object?>{
-      if (n != null) 'name': n,
+      'name': ?n,
       if (icon != null && icons.containsKey(icon)) 'icon': icon,
       if (active != null) 'active': active ? 1 : 0,
       'updated_at': ctx.nowIso,
     };
     await ctx.uow.transaction((r) async {
       await r.categories.update(id, changes);
-      await ctx.audit(r, 'category.update', entity: 'expense_categories', entityId: id,
-          before: {'name': before.name, 'icon': before.icon, 'active': before.active}, after: changes);
+      await ctx.audit(
+        r,
+        'category.update',
+        entity: 'expense_categories',
+        entityId: id,
+        before: {'name': before.name, 'icon': before.icon, 'active': before.active},
+        after: changes,
+      );
     });
   }
 }

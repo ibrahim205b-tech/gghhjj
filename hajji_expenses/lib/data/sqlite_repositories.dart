@@ -8,13 +8,13 @@ class SqliteUnitOfWork implements UnitOfWork {
   SqliteUnitOfWork(this.db);
 
   static Repos bind(DatabaseExecutor ex) => Repos(
-        users: _Users(ex),
-        categories: _Categories(ex),
-        expenses: _Expenses(ex),
-        sales: _Sales(ex),
-        audit: _Audit(ex),
-        settings: _Settings(ex),
-      );
+    users: _Users(ex),
+    categories: _Categories(ex),
+    expenses: _Expenses(ex),
+    sales: _Sales(ex),
+    audit: _Audit(ex),
+    settings: _Settings(ex),
+  );
 
   @override
   late final Repos repos = bind(db);
@@ -54,10 +54,11 @@ class _Categories implements CategoryRepository {
   final DatabaseExecutor ex;
   _Categories(this.ex);
   @override
-  Future<List<ExpenseCategory>> all({bool includeInactive = false}) async => (await ex.query('expense_categories',
-          where: includeInactive ? null : 'active = 1', orderBy: 'active DESC, sort_order, name'))
-      .map(ExpenseCategory.fromRow)
-      .toList();
+  Future<List<ExpenseCategory>> all({bool includeInactive = false}) async => (await ex.query(
+    'expense_categories',
+    where: includeInactive ? null : 'active = 1',
+    orderBy: 'active DESC, sort_order, name',
+  )).map(ExpenseCategory.fromRow).toList();
   @override
   Future<ExpenseCategory?> byId(String id) async {
     final r = await ex.query('expense_categories', where: 'id = ?', whereArgs: [id]);
@@ -142,7 +143,9 @@ class _Expenses implements ExpenseRepository {
       a.addAll(['%$text%', '%$text%', '%$text%', text]);
     }
     final rows = await ex.rawQuery(
-        '$_select ${w.isEmpty ? '' : 'WHERE ${w.join(' AND ')}'} ORDER BY e.created_at DESC LIMIT ?', [...a, q.limit]);
+      '$_select ${w.isEmpty ? '' : 'WHERE ${w.join(' AND ')}'} ORDER BY e.created_at DESC LIMIT ?',
+      [...a, q.limit],
+    );
     return rows.map(Expense.fromRow).toList();
   }
 }
@@ -171,15 +174,20 @@ class _Sales implements SalesRepository {
   }
 
   @override
-  Future<List<DailySales>> range(String from, String to) async => (await ex.query('daily_sales',
-          where: 'business_date BETWEEN ? AND ?', whereArgs: [from, to], orderBy: 'business_date'))
-      .map((r) => DailySales(r['business_date'] as String, r['amount'] as int, r['notes'] as String?))
-      .toList();
+  Future<List<DailySales>> range(String from, String to) async => (await ex.query(
+    'daily_sales',
+    where: 'business_date BETWEEN ? AND ?',
+    whereArgs: [from, to],
+    orderBy: 'business_date',
+  )).map((r) => DailySales(r['business_date'] as String, r['amount'] as int, r['notes'] as String?)).toList();
 
   @override
   Future<DailyClosing?> closing(String date) async {
-    final r = await ex.rawQuery('''SELECT d.*, u.name AS closed_by_name FROM daily_closings d
-        LEFT JOIN users u ON u.id = d.closed_by WHERE d.business_date = ?''', [date]);
+    final r = await ex.rawQuery(
+      '''SELECT d.*, u.name AS closed_by_name FROM daily_closings d
+        LEFT JOIN users u ON u.id = d.closed_by WHERE d.business_date = ?''',
+      [date],
+    );
     if (r.isEmpty) return null;
     final x = r.first;
     return DailyClosing(
@@ -209,13 +217,13 @@ class _Audit implements AuditRepository {
   @override
   Future<void> add(Map<String, Object?> row) => ex.insert('audit_logs', row);
   @override
-  Future<List<AuditEntry>> list({String? entityId, int limit = 300}) async => (await ex.query('audit_logs',
-          where: entityId == null ? null : 'entity_id = ?',
-          whereArgs: entityId == null ? null : [entityId],
-          orderBy: 'id DESC',
-          limit: limit))
-      .map(AuditEntry.fromRow)
-      .toList();
+  Future<List<AuditEntry>> list({String? entityId, int limit = 300}) async => (await ex.query(
+    'audit_logs',
+    where: entityId == null ? null : 'entity_id = ?',
+    whereArgs: entityId == null ? null : [entityId],
+    orderBy: 'id DESC',
+    limit: limit,
+  )).map(AuditEntry.fromRow).toList();
 }
 
 class _Settings implements SettingsRepository {
@@ -228,11 +236,14 @@ class _Settings implements SettingsRepository {
   }
 
   @override
-  Future<void> set(String key, String? value, String nowIso) => ex.insert(
-      'app_settings', {'key': key, 'value': value, 'updated_at': nowIso},
-      conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<void> set(String key, String? value, String nowIso) => ex.insert('app_settings', {
+    'key': key,
+    'value': value,
+    'updated_at': nowIso,
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   @override
-  Future<Map<String, String?>> all() async =>
-      {for (final r in await ex.query('app_settings')) r['key'] as String: r['value'] as String?};
+  Future<Map<String, String?>> all() async => {
+    for (final r in await ex.query('app_settings')) r['key'] as String: r['value'] as String?,
+  };
 }

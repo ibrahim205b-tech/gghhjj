@@ -70,12 +70,24 @@ void main() {
       expect(() => f.s.db.delete('expenses'), throwsA(anything));
       expect(() => f.s.db.delete('audit_logs'), throwsA(anything));
       expect(() => f.s.db.update('audit_logs', {'action': 'x'}), throwsA(anything));
-      expect(() => f.s.db.update('expenses', {'created_at': '2020-01-01'}, where: 'id = ?', whereArgs: [e.id]),
-          throwsA(anything));
-      expect(() => f.s.db.insert('expenses', {
-            'id': 'x', 'receipt_no': 99, 'request_id': 'x', 'title': 't', 'amount': 0, 'business_date': 'd',
-            'created_at': 'c', 'created_by': f.adminId,
-          }), throwsA(anything), reason: 'CHECK amount > 0');
+      expect(
+        () => f.s.db.update('expenses', {'created_at': '2020-01-01'}, where: 'id = ?', whereArgs: [e.id]),
+        throwsA(anything),
+      );
+      expect(
+        () => f.s.db.insert('expenses', {
+          'id': 'x',
+          'receipt_no': 99,
+          'request_id': 'x',
+          'title': 't',
+          'amount': 0,
+          'business_date': 'd',
+          'created_at': 'c',
+          'created_by': f.adminId,
+        }),
+        throwsA(anything),
+        reason: 'CHECK amount > 0',
+      );
     });
 
     test('data survives closing and reopening the database (app restart)', () async {
@@ -104,7 +116,12 @@ void main() {
     test('records amount, automatic date/time, user and sequential receipt number', () async {
       final f = await setup(now: baghdad(2026, 12, 20, 14, 30));
       await f.asEmployee();
-      final e = await f.s.expenses.registerCategory(requestId: 'r1', categoryId: 'cat_chicken', amount: 45000, notes: ' 10 كغم ');
+      final e = await f.s.expenses.registerCategory(
+        requestId: 'r1',
+        categoryId: 'cat_chicken',
+        amount: 45000,
+        notes: ' 10 كغم ',
+      );
       expect(e.title, 'دجاج');
       expect(e.amount, 45000);
       expect(e.notes, '10 كغم');
@@ -121,7 +138,9 @@ void main() {
       final f = await setup();
       for (final bad in [null, 0, -500, 2000000000]) {
         await expectLater(
-            f.s.expenses.registerCategory(requestId: 'x$bad', categoryId: 'cat_gas', amount: bad), throwsCode('INVALID'));
+          f.s.expenses.registerCategory(requestId: 'x$bad', categoryId: 'cat_gas', amount: bad),
+          throwsCode('INVALID'),
+        );
       }
       await expectLater(f.s.expenses.registerCustom(requestId: 'y', title: ' ', amount: 1000), throwsCode('INVALID'));
       final count = await f.s.db.rawQuery('SELECT COUNT(*) c FROM expenses');
@@ -218,7 +237,10 @@ void main() {
       await f.s.categories.update(id, name: 'خضروات', icon: 'shopping');
       await f.s.categories.update(id, active: false);
       expect((await f.s.categories.list()).any((c) => c.id == id), isFalse);
-      await expectLater(f.s.expenses.registerCategory(requestId: 'v2', categoryId: id, amount: 1000), throwsCode('INVALID'));
+      await expectLater(
+        f.s.expenses.registerCategory(requestId: 'v2', categoryId: id, amount: 1000),
+        throwsCode('INVALID'),
+      );
       final st = await f.s.reports.stats('2026-12-20', '2026-12-20');
       expect(st.byCategory.single.name, 'خضروات', reason: 'history kept and renamed');
       await f.s.categories.update(id, active: true);
@@ -265,7 +287,10 @@ void main() {
       expect(d.closing!.balance, 400000);
 
       await f.asEmployee();
-      await expectLater(f.s.expenses.registerCategory(requestId: 'b', categoryId: 'cat_gas', amount: 5000), throwsCode('DAY_LOCKED'));
+      await expectLater(
+        f.s.expenses.registerCategory(requestId: 'b', categoryId: 'cat_gas', amount: 5000),
+        throwsCode('DAY_LOCKED'),
+      );
       await expectLater(f.s.sales.setSales('2026-12-20', 1), throwsCode('DAY_LOCKED'));
 
       await f.asAdmin();
@@ -286,11 +311,22 @@ void main() {
   group('messages, CSV and backup', () {
     test('WhatsApp message contains all required fields', () async {
       final f = await setup(now: baghdad(2026, 12, 20, 13, 15));
-      final e = await f.s.expenses.registerCategory(requestId: 'w', categoryId: 'cat_chicken', amount: 45000, notes: '5 دجاجات');
+      final e = await f.s.expenses.registerCategory(
+        requestId: 'w',
+        categoryId: 'cat_chicken',
+        amount: 45000,
+        notes: '5 دجاجات',
+      );
       final msg = Messages.expense(e);
       for (final part in [
-        'صرفيات الحجي', 'تم تسجيل صرفية جديدة:', 'نوع الصرف: دجاج', 'المبلغ: 45,000 دينار عراقي',
-        'التاريخ: 2026-12-20', 'الوقت: 01:15 م', 'رقم العملية: 1', 'الملاحظات: 5 دجاجات',
+        'صرفيات الحجي',
+        'تم تسجيل صرفية جديدة:',
+        'نوع الصرف: دجاج',
+        'المبلغ: 45,000 دينار عراقي',
+        'التاريخ: 2026-12-20',
+        'الوقت: 01:15 م',
+        'رقم العملية: 1',
+        'الملاحظات: 5 دجاجات',
       ]) {
         expect(msg, contains(part));
       }

@@ -19,11 +19,16 @@ class BackupService {
 
   static const format = 'alhajji-expenses-backup';
   static const tables = [
-    'users', 'expense_categories', 'expenses', 'daily_sales', 'daily_closings', 'audit_logs', 'app_settings',
+    'users',
+    'expense_categories',
+    'expenses',
+    'daily_sales',
+    'daily_closings',
+    'audit_logs',
+    'app_settings',
   ];
 
-  static Future<String> _sha256(String s) async =>
-      base64Encode((await Sha256().hash(utf8.encode(s))).bytes);
+  static Future<String> _sha256(String s) async => base64Encode((await Sha256().hash(utf8.encode(s))).bytes);
 
   /// Builds the backup document. [requireAdmin] is false only for the
   /// automatic safety copy taken right before a restore.

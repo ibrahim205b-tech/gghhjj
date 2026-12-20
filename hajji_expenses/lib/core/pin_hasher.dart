@@ -32,8 +32,11 @@ class PinHasher {
   }
 
   static Future<List<int>> _derive(String pin, List<int> salt, int iterations) async {
-    final k = await Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: iterations, bits: 256)
-        .deriveKeyFromPassword(password: pin, nonce: salt);
+    final k = await Pbkdf2(
+      macAlgorithm: Hmac.sha256(),
+      iterations: iterations,
+      bits: 256,
+    ).deriveKeyFromPassword(password: pin, nonce: salt);
     return k.extractBytes();
   }
 

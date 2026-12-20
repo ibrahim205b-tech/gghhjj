@@ -51,20 +51,23 @@ class Messages {
     }
 
     final b = StringBuffer('\uFEFF');
-    b.writeln(['رقم العملية', 'التاريخ', 'الوقت', 'نوع الصرف', 'الفئة', 'المبلغ', 'الملاحظات', 'المسجل', 'الحالة']
-        .join(','));
+    b.writeln(
+      ['رقم العملية', 'التاريخ', 'الوقت', 'نوع الصرف', 'الفئة', 'المبلغ', 'الملاحظات', 'المسجل', 'الحالة'].join(','),
+    );
     for (final e in list) {
-      b.writeln([
-        e.receiptNo,
-        displayDate(e.createdAt),
-        displayTime(e.createdAt),
-        e.title,
-        e.categoryName ?? '',
-        e.amount,
-        e.notes ?? '',
-        e.createdByName,
-        e.isCancelled ? 'ملغاة' : 'فعالة',
-      ].map(esc).join(','));
+      b.writeln(
+        [
+          e.receiptNo,
+          displayDate(e.createdAt),
+          displayTime(e.createdAt),
+          e.title,
+          e.categoryName ?? '',
+          e.amount,
+          e.notes ?? '',
+          e.createdByName,
+          e.isCancelled ? 'ملغاة' : 'فعالة',
+        ].map(esc).join(','),
+      );
     }
     return b.toString();
   }

@@ -1,0 +1,151 @@
+name: Al Hajji Expenses — Android Build
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'hajji_expenses/**'
+      - '.github/workflows/android-build.yml'
+    tags:
+      - 'hajji-v*'
+  pull_request:
+    paths:
+      - 'hajji_expenses/**'
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Publish a GitHub Release with the APK'
+        type: boolean
+        default: false
+      build_debug:
+        description: 'Also build a debug APK'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hajji-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+
+defaults:
+  run:
+    working-directory: hajji_expenses
+
+jobs:
+  test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SQLite (database tests)
+        working-directory: .
+        run: sudo apt-get update -q && sudo apt-get install -y -q libsqlite3-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --reporter expanded
+
+  build:
+    name: Build APK
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write   # only used to publish a Release when requested
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      # Optional signing. Without these secrets the release APK is signed with
+      # the debug key and is clearly labelled as a TEST build.
+      - name: Configure release signing
+        id: signing
+        working-directory: hajji_expenses/android
+        env:
+          KEYSTORE_B64: ${{ secrets.HAJJI_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.HAJJI_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.HAJJI_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.HAJJI_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > app/upload-keystore.jks
+            printf 'storeFile=upload-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > key.properties
+            echo "mode=Release-signed (production key)" >> "$GITHUB_OUTPUT"
+            echo "suffix=" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=TEST BUILD — signed with debug key (no signing secrets configured)" >> "$GITHUB_OUTPUT"
+            echo "suffix=-test-debugsigned" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: flutter pub get
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Build debug APK
+        if: ${{ inputs.build_debug }}
+        run: flutter build apk --debug
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f android/key.properties android/app/upload-keystore.jks
+
+      - name: Collect outputs
+        run: |
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk "../dist/al-hajji-expenses-1.0.0${{ steps.signing.outputs.suffix }}.apk"
+          if [ -f build/app/outputs/flutter-apk/app-debug.apk ]; then cp build/app/outputs/flutter-apk/app-debug.apk ../dist/al-hajji-expenses-debug.apk; fi
+          ls -la ../dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: al-hajji-expenses-apk
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release (only when requested)
+        if: ${{ inputs.create_release || startsWith(github.ref, 'refs/tags/hajji-v') }}
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          case "$TAG" in hajji-v*) ;; *) TAG="hajji-build-${GITHUB_RUN_NUMBER}";; esac
+          gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" \
+            --title "صرفيات الحجي — $TAG" \
+            --notes "Signing: ${{ steps.signing.outputs.mode }}"
+
+      - name: Build summary
+        working-directory: .
+        run: |
+          {
+            echo "## صرفيات الحجي — APK"
+            echo ""
+            echo "| File | Size | SHA-256 |"
+            echo "|---|---|---|"
+            for f in dist/*.apk; do
+              echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
+            done
+            echo ""
+            echo "**Signing:** ${{ steps.signing.outputs.mode }}"
+            echo ""
+            echo "Download from the **Artifacts** section of this run."
+          } >> "$GITHUB_STEP_SUMMARY"

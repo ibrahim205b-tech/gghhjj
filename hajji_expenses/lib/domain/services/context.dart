@@ -32,8 +32,15 @@ class AppContext {
   }
 
   /// Appends an audit entry (the table rejects updates and deletes).
-  Future<void> audit(Repos r, String action,
-      {String? entity, String? entityId, Object? before, Object? after, String? reason}) {
+  Future<void> audit(
+    Repos r,
+    String action, {
+    String? entity,
+    String? entityId,
+    Object? before,
+    Object? after,
+    String? reason,
+  }) {
     final u = currentUser;
     return r.audit.add({
       'at': nowIso,

@@ -26,8 +26,9 @@ class SalesService {
   }
 
   /// Last [days] days ending at [date], oldest first.
-  Future<List<DayBalance>> recent(String date, int days) async =>
-      [for (var i = days - 1; i >= 0; i--) await day(addDays(date, -i))];
+  Future<List<DayBalance>> recent(String date, int days) async => [
+    for (var i = days - 1; i >= 0; i--) await day(addDays(date, -i)),
+  ];
 
   Future<void> setSales(String date, int? amount, {String? notes, String? reason}) async {
     final user = ctx.requireUser();
@@ -37,19 +38,33 @@ class SalesService {
     final closing = await ctx.uow.repos.sales.closing(date);
     if (closing != null && closing.locked) {
       if (!user.isAdmin) throw const AppException('DAY_LOCKED', 'هذا اليوم مُقفل. التعديل يحتاج موافقة المدير.');
-      if (reason == null || reason.trim().length < 3) throw const AppException('REASON_REQUIRED', 'اليوم مُقفل: اكتب سبب التعديل.');
+      if (reason == null || reason.trim().length < 3) {
+        throw const AppException('REASON_REQUIRED', 'اليوم مُقفل: اكتب سبب التعديل.');
+      }
     }
     final before = await ctx.uow.repos.sales.byDate(date);
     await ctx.uow.transaction((r) async {
       await r.sales.upsert({
-        'business_date': date, 'amount': amount, 'notes': notes?.trim().isEmpty ?? true ? null : notes!.trim(),
-        'created_at': ctx.nowIso, 'created_by': user.id, 'updated_at': ctx.nowIso, 'updated_by': user.id,
+        'business_date': date,
+        'amount': amount,
+        'notes': notes?.trim().isEmpty ?? true ? null : notes!.trim(),
+        'created_at': ctx.nowIso,
+        'created_by': user.id,
+        'updated_at': ctx.nowIso,
+        'updated_by': user.id,
       });
       if (closing != null) {
         await r.sales.updateClosing(date, {'sales': amount, 'balance': amount - closing.expenses});
       }
-      await ctx.audit(r, 'sales.set', entity: 'daily_sales', entityId: date,
-          before: before == null ? null : {'amount': before.amount}, after: {'amount': amount}, reason: reason);
+      await ctx.audit(
+        r,
+        'sales.set',
+        entity: 'daily_sales',
+        entityId: date,
+        before: before == null ? null : {'amount': before.amount},
+        after: {'amount': amount},
+        reason: reason,
+      );
     });
   }
 
@@ -62,11 +77,23 @@ class SalesService {
       if (existing != null && existing.locked) throw invalid('اليوم مُقفل مسبقاً.');
       final b = await day(date, r);
       await r.sales.saveClosing({
-        'business_date': date, 'sales': b.sales, 'expenses': b.expenses, 'balance': b.remaining,
-        'expense_count': b.expenseCount, 'locked': 1, 'notes': notes, 'closed_at': ctx.nowIso, 'closed_by': admin.id,
+        'business_date': date,
+        'sales': b.sales,
+        'expenses': b.expenses,
+        'balance': b.remaining,
+        'expense_count': b.expenseCount,
+        'locked': 1,
+        'notes': notes,
+        'closed_at': ctx.nowIso,
+        'closed_by': admin.id,
       });
-      await ctx.audit(r, 'day.close', entity: 'daily_closings', entityId: date,
-          after: {'sales': b.sales, 'expenses': b.expenses, 'balance': b.remaining});
+      await ctx.audit(
+        r,
+        'day.close',
+        entity: 'daily_closings',
+        entityId: date,
+        after: {'sales': b.sales, 'expenses': b.expenses, 'balance': b.remaining},
+      );
     });
   }
 
@@ -94,12 +121,12 @@ enum ReportPeriod {
   const ReportPeriod(this.label);
 
   (String, String) range(String today) => switch (this) {
-        ReportPeriod.today => (today, today),
-        ReportPeriod.yesterday => (addDays(today, -1), addDays(today, -1)),
-        ReportPeriod.week => (weekStart(today), today),
-        ReportPeriod.month => (monthStart(today), today),
-        ReportPeriod.custom => (today, today),
-      };
+    ReportPeriod.today => (today, today),
+    ReportPeriod.yesterday => (addDays(today, -1), addDays(today, -1)),
+    ReportPeriod.week => (weekStart(today), today),
+    ReportPeriod.month => (monthStart(today), today),
+    ReportPeriod.custom => (today, today),
+  };
 }
 
 class ReportService {
@@ -110,8 +137,9 @@ class ReportService {
   Future<ExpenseStats> stats(String from, String to, {String? categoryId}) async {
     ctx.requireUser();
     if (from.compareTo(to) > 0) throw invalid('تاريخ البداية بعد تاريخ النهاية.');
-    final list = await ctx.uow.repos.expenses
-        .query(ExpenseQuery(from: from, to: to, categoryId: categoryId, includeCancelled: false, limit: 1000000));
+    final list = await ctx.uow.repos.expenses.query(
+      ExpenseQuery(from: from, to: to, categoryId: categoryId, includeCancelled: false, limit: 1000000),
+    );
     final sales = {for (final s in await ctx.uow.repos.sales.range(from, to)) s.businessDate: s.amount};
     final total = list.fold<int>(0, (a, e) => a + e.amount);
     final byCat = <String, (int, int)>{};
@@ -140,6 +168,7 @@ class ReportService {
     );
   }
 
-  Future<List<Expense>> expenses(String from, String to, {String? categoryId}) => ctx.uow.repos.expenses
-      .query(ExpenseQuery(from: from, to: to, categoryId: categoryId, includeCancelled: false, limit: 1000000));
+  Future<List<Expense>> expenses(String from, String to, {String? categoryId}) => ctx.uow.repos.expenses.query(
+    ExpenseQuery(from: from, to: to, categoryId: categoryId, includeCancelled: false, limit: 1000000),
+  );
 }

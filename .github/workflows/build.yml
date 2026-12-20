@@ -3,7 +3,14 @@ name: Build & Test
 on:
   push:
     branches: ['**']
+    paths-ignore:
+      - 'hajji_expenses/**'
+      - 'docs/hajji/**'
+      - '.github/workflows/android-build.yml'
   pull_request:
+    paths-ignore:
+      - 'hajji_expenses/**'
+      - 'docs/hajji/**'
   workflow_dispatch:
 
 permissions:

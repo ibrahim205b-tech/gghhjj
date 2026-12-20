@@ -21,7 +21,11 @@ String businessDate(DateTime utc) {
 
 /// Shifts a YYYY-MM-DD date by [days].
 String addDays(String ymd, int days) {
-  final d = DateTime.utc(int.parse(ymd.substring(0, 4)), int.parse(ymd.substring(5, 7)), int.parse(ymd.substring(8, 10)));
+  final d = DateTime.utc(
+    int.parse(ymd.substring(0, 4)),
+    int.parse(ymd.substring(5, 7)),
+    int.parse(ymd.substring(8, 10)),
+  );
   final n = d.add(Duration(days: days));
   return '${n.year}-${_two(n.month)}-${_two(n.day)}';
 }
@@ -38,7 +42,11 @@ String monthEnd(String ymd) {
 
 /// Saturday-based week start (the common working week in Iraq).
 String weekStart(String ymd) {
-  final d = DateTime.utc(int.parse(ymd.substring(0, 4)), int.parse(ymd.substring(5, 7)), int.parse(ymd.substring(8, 10)));
+  final d = DateTime.utc(
+    int.parse(ymd.substring(0, 4)),
+    int.parse(ymd.substring(5, 7)),
+    int.parse(ymd.substring(8, 10)),
+  );
   final back = (d.weekday - DateTime.saturday) % 7;
   return addDays(ymd, -back);
 }
@@ -84,7 +92,11 @@ String displayTime(String utcIso) {
 const arabicWeekdays = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
 
 String weekdayName(String ymd) {
-  final d = DateTime.utc(int.parse(ymd.substring(0, 4)), int.parse(ymd.substring(5, 7)), int.parse(ymd.substring(8, 10)));
+  final d = DateTime.utc(
+    int.parse(ymd.substring(0, 4)),
+    int.parse(ymd.substring(5, 7)),
+    int.parse(ymd.substring(8, 10)),
+  );
   return arabicWeekdays[d.weekday - 1];
 }
 

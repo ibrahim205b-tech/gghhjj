@@ -19,11 +19,11 @@ class AppUser {
   bool get isAdmin => role == Role.admin;
 
   factory AppUser.fromRow(Map<String, Object?> r) => AppUser(
-        id: r['id'] as String,
-        name: r['name'] as String,
-        role: Role.parse(r['role'] as String),
-        active: r['active'] == 1,
-      );
+    id: r['id'] as String,
+    name: r['name'] as String,
+    role: Role.parse(r['role'] as String),
+    active: r['active'] == 1,
+  );
 }
 
 class ExpenseCategory {
@@ -43,13 +43,13 @@ class ExpenseCategory {
   });
 
   factory ExpenseCategory.fromRow(Map<String, Object?> r) => ExpenseCategory(
-        id: r['id'] as String,
-        name: r['name'] as String,
-        icon: r['icon'] as String,
-        sortOrder: r['sort_order'] as int,
-        isDefault: r['is_default'] == 1,
-        active: r['active'] == 1,
-      );
+    id: r['id'] as String,
+    name: r['name'] as String,
+    icon: r['icon'] as String,
+    sortOrder: r['sort_order'] as int,
+    isDefault: r['is_default'] == 1,
+    active: r['active'] == 1,
+  );
 }
 
 enum ExpenseStatus { active, cancelled }
@@ -94,32 +94,32 @@ class Expense {
   bool get isCancelled => status == ExpenseStatus.cancelled;
 
   factory Expense.fromRow(Map<String, Object?> r) => Expense(
-        id: r['id'] as String,
-        receiptNo: r['receipt_no'] as int,
-        categoryId: r['category_id'] as String?,
-        categoryName: r['category_name'] as String?,
-        title: r['title'] as String,
-        amount: r['amount'] as int,
-        notes: r['notes'] as String?,
-        isCustom: r['is_custom'] == 1,
-        businessDate: r['business_date'] as String,
-        createdAt: r['created_at'] as String,
-        createdBy: r['created_by'] as String,
-        createdByName: (r['created_by_name'] as String?) ?? '',
-        status: r['status'] == 'cancelled' ? ExpenseStatus.cancelled : ExpenseStatus.active,
-        cancelledAt: r['cancelled_at'] as String?,
-        cancelReason: r['cancel_reason'] as String?,
-        updatedAt: r['updated_at'] as String?,
-      );
+    id: r['id'] as String,
+    receiptNo: r['receipt_no'] as int,
+    categoryId: r['category_id'] as String?,
+    categoryName: r['category_name'] as String?,
+    title: r['title'] as String,
+    amount: r['amount'] as int,
+    notes: r['notes'] as String?,
+    isCustom: r['is_custom'] == 1,
+    businessDate: r['business_date'] as String,
+    createdAt: r['created_at'] as String,
+    createdBy: r['created_by'] as String,
+    createdByName: (r['created_by_name'] as String?) ?? '',
+    status: r['status'] == 'cancelled' ? ExpenseStatus.cancelled : ExpenseStatus.active,
+    cancelledAt: r['cancelled_at'] as String?,
+    cancelReason: r['cancel_reason'] as String?,
+    updatedAt: r['updated_at'] as String?,
+  );
 
   Map<String, Object?> toAuditJson() => {
-        'receipt_no': receiptNo,
-        'category_id': categoryId,
-        'title': title,
-        'amount': amount,
-        'notes': notes,
-        'status': status.name,
-      };
+    'receipt_no': receiptNo,
+    'category_id': categoryId,
+    'title': title,
+    'amount': amount,
+    'notes': notes,
+    'status': status.name,
+  };
 }
 
 class DailySales {
@@ -173,16 +173,16 @@ class AuditEntry {
   });
 
   factory AuditEntry.fromRow(Map<String, Object?> r) => AuditEntry(
-        id: r['id'] as int,
-        at: r['at'] as String,
-        userName: r['user_name'] as String?,
-        action: r['action'] as String,
-        entity: r['entity'] as String?,
-        entityId: r['entity_id'] as String?,
-        beforeJson: r['before_json'] as String?,
-        afterJson: r['after_json'] as String?,
-        reason: r['reason'] as String?,
-      );
+    id: r['id'] as int,
+    at: r['at'] as String,
+    userName: r['user_name'] as String?,
+    action: r['action'] as String,
+    entity: r['entity'] as String?,
+    entityId: r['entity_id'] as String?,
+    beforeJson: r['before_json'] as String?,
+    afterJson: r['after_json'] as String?,
+    reason: r['reason'] as String?,
+  );
 
   static const actionLabels = {
     'setup': 'إعداد التطبيق',

@@ -23,8 +23,12 @@ class AuthService {
     final hash = await hasher.hash(pin);
     await ctx.uow.transaction((r) async {
       await r.users.insert({
-        'id': id, 'name': name.trim(), 'role': Role.admin.name, 'pin_hash': hash,
-        'created_at': ctx.nowIso, 'updated_at': ctx.nowIso,
+        'id': id,
+        'name': name.trim(),
+        'role': Role.admin.name,
+        'pin_hash': hash,
+        'created_at': ctx.nowIso,
+        'updated_at': ctx.nowIso,
       });
       if (restaurantName != null && restaurantName.trim().isNotEmpty) {
         await r.settings.set('restaurant_name', restaurantName.trim(), ctx.nowIso);
@@ -56,15 +60,20 @@ class AuthService {
           'locked_until': lock ? now.add(lockDuration).toIso8601String() : null,
         });
         await r.audit.add({
-          'at': ctx.nowIso, 'user_id': userId, 'user_name': row['name'], 'action': 'login_failed',
-          'entity': 'users', 'entity_id': userId,
+          'at': ctx.nowIso,
+          'user_id': userId,
+          'user_name': row['name'],
+          'action': 'login_failed',
+          'entity': 'users',
+          'entity_id': userId,
         });
       });
       throw AppException(
-          'BAD_PIN',
-          lock
-              ? 'رمز خاطئ. تم إيقاف المحاولة لمدة دقيقة.'
-              : 'رمز PIN غير صحيح. المتبقي ${maxAttempts - attempts} محاولات.');
+        'BAD_PIN',
+        lock
+            ? 'رمز خاطئ. تم إيقاف المحاولة لمدة دقيقة.'
+            : 'رمز PIN غير صحيح. المتبقي ${maxAttempts - attempts} محاولات.',
+      );
     }
     await ctx.uow.repos.users.update(userId, {'failed_attempts': 0, 'locked_until': null});
     final user = AppUser.fromRow(row);
@@ -104,8 +113,12 @@ class AuthService {
     final hash = await hasher.hash(pin);
     await ctx.uow.transaction((r) async {
       await r.users.insert({
-        'id': id, 'name': name.trim(), 'role': role.name, 'pin_hash': hash,
-        'created_at': ctx.nowIso, 'updated_at': ctx.nowIso,
+        'id': id,
+        'name': name.trim(),
+        'role': role.name,
+        'pin_hash': hash,
+        'created_at': ctx.nowIso,
+        'updated_at': ctx.nowIso,
       });
       await ctx.audit(r, 'user.create', entity: 'users', entityId: id, after: {'name': name.trim(), 'role': role.name});
     });
@@ -131,8 +144,14 @@ class AuthService {
     };
     await ctx.uow.transaction((r) async {
       await r.users.update(id, changes);
-      await ctx.audit(r, 'user.update', entity: 'users', entityId: id,
-          before: {'name': before.name, 'role': before.role.name, 'active': before.active}, after: changes);
+      await ctx.audit(
+        r,
+        'user.update',
+        entity: 'users',
+        entityId: id,
+        before: {'name': before.name, 'role': before.role.name, 'active': before.active},
+        after: changes,
+      );
     });
   }
 
@@ -151,7 +170,12 @@ class AuthService {
     if (err != null) throw invalid(err);
     final hash = await hasher.hash(newPin);
     await ctx.uow.transaction((r) async {
-      await r.users.update(userId, {'pin_hash': hash, 'failed_attempts': 0, 'locked_until': null, 'updated_at': ctx.nowIso});
+      await r.users.update(userId, {
+        'pin_hash': hash,
+        'failed_attempts': 0,
+        'locked_until': null,
+        'updated_at': ctx.nowIso,
+      });
       await ctx.audit(r, 'user.pin', entity: 'users', entityId: userId);
     });
   }

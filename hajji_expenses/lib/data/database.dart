@@ -122,8 +122,13 @@ Future<void> migrate(Database db, {required String nowIso}) async {
         var order = 0;
         for (final (id, name, icon) in defaultCategories) {
           await t.insert('expense_categories', {
-            'id': id, 'name': name, 'icon': icon, 'sort_order': order++, 'is_default': 1,
-            'created_at': nowIso, 'updated_at': nowIso,
+            'id': id,
+            'name': name,
+            'icon': icon,
+            'sort_order': order++,
+            'is_default': 1,
+            'created_at': nowIso,
+            'updated_at': nowIso,
           });
         }
         await t.insert('app_settings', {'key': 'restaurant_name', 'value': 'مطعم الحجي', 'updated_at': nowIso});
@@ -134,8 +139,10 @@ Future<void> migrate(Database db, {required String nowIso}) async {
 }
 
 Future<Database> openAppDatabase(DatabaseFactory factory, String path, {required String nowIso}) async {
-  final db = await factory.openDatabase(path,
-      options: OpenDatabaseOptions(singleInstance: false, onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON')));
+  final db = await factory.openDatabase(
+    path,
+    options: OpenDatabaseOptions(singleInstance: false, onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON')),
+  );
   await migrate(db, nowIso: nowIso);
   return db;
 }
