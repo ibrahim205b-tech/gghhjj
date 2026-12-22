@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand/fonts.css"><link rel="stylesheet" href="../menu/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1000px;height:1000px;overflow:hidden}
+.v{position:absolute;inset:0;display:none;overflow:hidden}
+body.a .A,body.b .B,body.c .C{display:block}
+body.guide .v:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 600px rgba(0,0,0,.55)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* A — red, extruded */
+.A{background:radial-gradient(circle at 50% 45%,#ff2b32 0,#E3141B 45%,#8f0a0f 100%)}
+.A .rays{position:absolute;left:-500px;top:-500px;width:2000px;height:2000px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 7deg,transparent 7deg 15deg)}
+.A .tag{font-family:'Alexandria';font-weight:800;font-size:64px;color:#0E0E0E;background:#FFC21A;padding:6px 38px 14px;border-radius:18px;transform:rotate(-4deg);box-shadow:8px 8px 0 #0E0E0E;margin-bottom:-6px;position:relative;z-index:2}
+.A .big{font-family:'Marhey';font-weight:700;font-size:340px;line-height:1.05;color:#fff;transform:rotate(-4deg);
+  text-shadow:1px 1px 0 #0E0E0E,2px 2px 0 #0E0E0E,3px 3px 0 #0E0E0E,4px 4px 0 #0E0E0E,5px 5px 0 #0E0E0E,6px 6px 0 #0E0E0E,7px 7px 0 #0E0E0E,8px 8px 0 #0E0E0E,9px 9px 0 #0E0E0E,10px 10px 0 #0E0E0E,11px 11px 0 #0E0E0E,12px 12px 0 #0E0E0E,13px 13px 0 #0E0E0E,14px 14px 0 #0E0E0E,15px 15px 0 #0E0E0E,16px 16px 0 #0E0E0E,17px 17px 0 #0E0E0E,18px 18px 0 #0E0E0E,19px 19px 0 #0E0E0E,20px 20px 0 #0E0E0E,21px 21px 0 #0E0E0E,22px 22px 0 #0E0E0E,23px 23px 0 #0E0E0E,24px 24px 0 #0E0E0E,25px 25px 0 #0E0E0E,26px 26px 0 #0E0E0E,26px 26px 30px rgba(0,0,0,.45);-webkit-text-stroke:0}
+.A .sub{font-family:'Montserrat';font-weight:800;font-size:34px;letter-spacing:14px;color:#FFC21A;direction:ltr;margin-top:46px;transform:rotate(-4deg)}
+/* B — black, yellow with red long shadow */
+.B{background:#0E0E0E}
+.B .ring{position:absolute;inset:60px;border-radius:50%;border:6px solid #E3141B;box-shadow:0 0 60px rgba(227,20,27,.6),inset 0 0 60px rgba(227,20,27,.35)}
+.B .ring2{position:absolute;inset:84px;border-radius:50%;border:2px dashed rgba(255,194,26,.45)}
+.B .k{font-family:'Alexandria';font-weight:800;font-size:58px;color:#fff;letter-spacing:10px;display:flex;align-items:center;gap:20px}
+.B .k:before,.B .k:after{content:"";width:70px;height:7px;border-radius:4px;background:#E3141B}
+.B .big{font-family:'Marhey';font-weight:700;font-size:285px;line-height:1.08;color:#FFC21A;text-shadow:1px 1px 0 #E3141B,2px 2px 0 #E3141B,3px 3px 0 #E3141B,4px 4px 0 #E3141B,5px 5px 0 #E3141B,6px 6px 0 #E3141B,7px 7px 0 #E3141B,8px 8px 0 #E3141B,9px 9px 0 #E3141B,10px 10px 0 #E3141B,11px 11px 0 #E3141B,12px 12px 0 #E3141B,13px 13px 0 #E3141B,14px 14px 0 #E3141B,15px 15px 0 #E3141B,16px 16px 0 #E3141B,17px 17px 0 #E3141B,18px 18px 0 #E3141B,19px 19px 0 #E3141B,20px 20px 0 #E3141B,21px 21px 0 #E3141B,22px 22px 0 #E3141B,23px 23px 0 #E3141B,24px 24px 0 #E3141B,25px 25px 0 #E3141B,26px 26px 0 #E3141B,27px 27px 0 #E3141B,28px 28px 0 #E3141B,29px 29px 0 #E3141B,30px 30px 0 #E3141B,31px 31px 0 #E3141B,32px 32px 0 #E3141B,33px 33px 0 #E3141B,34px 34px 0 #E3141B,35px 35px 0 #E3141B,36px 36px 0 #E3141B,37px 37px 0 #E3141B,38px 38px 0 #E3141B,39px 39px 0 #E3141B,40px 40px 0 #E3141B}
+.B .sub{font-family:'Alexandria';font-weight:700;font-size:40px;color:#fff;opacity:.9;margin-top:56px}
+/* C — yellow, black type, red sticker */
+.C{background:#FFC21A}
+.C .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 3px,transparent 3.5px);background-size:34px 34px}
+.C .stripe{position:absolute;left:-100px;right:-100px;top:640px;height:120px;background:#0E0E0E;transform:rotate(-8deg)}
+.C .stripe span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:40px;font-family:'Montserrat';font-weight:800;font-size:40px;letter-spacing:12px;color:#FFC21A;direction:ltr;white-space:nowrap}
+.C .big{font-family:'Marhey';font-weight:700;font-size:330px;line-height:1.05;color:#0E0E0E;margin-top:-120px;text-shadow:12px 12px 0 #E3141B}
+.C .st{position:absolute;top:215px;left:150px;width:190px;height:190px;border-radius:50%;background:#E3141B;color:#fff;display:grid;place-items:center;font-family:'Marhey';font-weight:700;font-size:62px;transform:rotate(12deg);box-shadow:6px 6px 0 #0E0E0E;border:6px solid #fff}
+</style></head><body class="a">
+<div class="v A"><div class="rays"></div><div class="center"><div class="tag">مطعم</div><div class="big">الحجي</div><div class="sub">AL-HAJJI</div></div></div>
+<div class="v B"><div class="ring"></div><div class="ring2"></div><div class="center"><div class="k">مطعم</div><div class="big">الحجي</div><div class="sub">طعم لا يقاوم</div></div></div>
+<div class="v C"><div class="dots"></div><div class="stripe"><span>AL-HAJJI ★ RESTAURANT ★ AL-HAJJI</span></div><div class="center"><div class="big">الحجي</div></div><div class="st">مطعم</div></div>
+</body></html>
