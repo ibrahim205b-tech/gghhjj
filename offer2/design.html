@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>دجاجة مقرمشة - مطعم الحجي</title>
+<link rel="stylesheet" href="../menu/fonts.css">
+<style>
+:root{--red:#E3141B;--red-d:#9E0B10;--yel:#FFC21A;--blk:#0A0A0A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'Cairo',sans-serif;color:#fff;background:var(--blk)}
+.abs{position:absolute}
+/* background */
+.sweep{left:-200px;top:520px;width:1600px;height:560px;background:linear-gradient(100deg,var(--red-d),var(--red) 55%,#ff3a2a);transform:rotate(-14deg)}
+.sweep2{left:-200px;top:1010px;width:1600px;height:26px;background:var(--yel);transform:rotate(-14deg)}
+.sweep3{left:-200px;top:470px;width:1600px;height:14px;background:var(--yel);transform:rotate(-14deg)}
+.tex{inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px)}
+.glow{left:90px;top:330px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,60,.55),rgba(255,120,20,.18) 60%,transparent)}
+.bars{top:0;width:190px;height:14px;background:var(--red);box-shadow:0 14px 0 var(--yel)}
+
+/* header */
+.logo{right:44px;top:50px;width:200px;height:200px;border-radius:50%;background:var(--blk);border:6px solid var(--yel);
+  box-shadow:0 0 0 5px var(--red),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5}
+.logo b{font:900 50px/1.0 'Cairo';color:var(--yel);text-align:center}
+.logo b span{color:#fff}
+.logo i{font:700 12px 'Alexandria';font-style:normal;letter-spacing:4px;color:#ddd;margin-top:18px}
+.title{right:270px;left:30px;top:52px;text-align:center}
+.title .k{display:inline-block;font:800 30px 'Alexandria';color:var(--blk);background:var(--yel);padding:2px 26px 8px;transform:skewX(-10deg);letter-spacing:1px}
+.title .k span{display:inline-block;transform:skewX(10deg)}
+.title h1{font:900 106px/1.12 'Cairo';white-space:nowrap;color:#fff;margin-top:8px;text-shadow:0 7px 0 var(--red-d),0 16px 40px rgba(0,0,0,.7)}
+.title h1 em{font-style:normal;color:var(--yel)}
+
+/* product */
+.box{left:70px;top:395px;width:880px;transform:rotate(-3deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.65)) drop-shadow(0 10px 12px rgba(0,0,0,.5));z-index:2}
+.print{left:595px;top:1006px;transform:translate(-50%,-50%) rotate(-34deg) skewX(14deg);text-align:center;color:#3a2a10;opacity:.78;z-index:3}
+.print b{display:block;font:900 23px/1 'Cairo';white-space:nowrap}
+.print i{display:block;font:600 7px 'Alexandria';font-style:normal;letter-spacing:4px;margin-top:1px}
+.pepsi{right:26px;top:640px;height:600px;transform:rotate(7deg);filter:drop-shadow(-14px 26px 22px rgba(0,0,0,.6));z-index:4}
+
+/* price */
+.price{left:26px;top:930px;width:330px;height:330px;z-index:6;transform:rotate(-8deg)}
+.burst{position:absolute;inset:0;background:var(--yel);clip-path:polygon(50% 0%,58% 9%,69% 3%,73% 15%,85% 13%,85% 25%,97% 29%,91% 40%,100% 50%,91% 60%,97% 71%,85% 75%,85% 87%,73% 85%,69% 97%,58% 91%,50% 100%,42% 91%,31% 97%,27% 85%,15% 87%,15% 75%,3% 71%,9% 60%,0% 50%,9% 40%,3% 29%,15% 25%,15% 13%,27% 15%,31% 3%,42% 9%);filter:drop-shadow(0 0 0 #000)}
+.burst2{position:absolute;inset:16px;background:var(--red);border-radius:50%;box-shadow:inset 0 0 0 5px rgba(255,255,255,.25)}
+.pin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pin small{font:800 26px 'Cairo';color:#fff;margin-bottom:-4px}
+.pin strong{font:900 84px/1 'Alexandria';color:var(--yel);direction:ltr;text-shadow:0 5px 0 var(--red-d),0 8px 16px rgba(0,0,0,.4)}
+.pin em{font:900 34px/1.3 'Cairo';font-style:normal;color:#fff}
+
+/* booking badge */
+.book{left:40px;top:340px;z-index:6;display:flex;align-items:center;gap:14px;background:#fff;color:var(--blk);
+  padding:12px 22px 14px 26px;border-radius:18px;box-shadow:8px 8px 0 var(--red),0 18px 30px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.book svg{width:60px;height:60px;fill:var(--red);flex:none}
+.book .t small{display:block;font:800 24px/1.1 'Cairo';color:#555}
+.book .t b{display:block;font:900 40px/1.15 'Cairo'}
+.book .t b span{color:var(--red)}
+
+/* contents strip */
+.inc{left:30px;right:270px;top:250px;text-align:center;z-index:5}
+.inc span{display:inline-block;font:800 25px 'Cairo';white-space:nowrap;color:#fff;background:rgba(0,0,0,.55);border:2px solid rgba(255,194,26,.6);padding:4px 26px 8px;border-radius:40px}
+.inc span i{font-style:normal;color:var(--yel);margin:0 8px}
+
+/* footer */
+footer{left:0;right:0;bottom:0;height:96px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:28px;z-index:7}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--yel)}
+footer .l{font:900 38px 'Cairo'}
+.phone{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:var(--blk);color:var(--yel);
+  font:800 44px/1 'Alexandria';letter-spacing:2px;padding:12px 30px 14px;transform:skewX(-10deg);box-shadow:-7px 7px 0 var(--yel)}
+.phone span{display:inline-flex;align-items:center;gap:14px;transform:skewX(10deg)}
+.phone svg{width:38px;height:38px;fill:var(--yel)}
+</style></head><body>
+<div class="page">
+  <div class="abs sweep3"></div><div class="abs sweep"></div><div class="abs sweep2"></div>
+  <div class="abs tex"></div>
+  <div class="abs glow"></div>
+  <div class="abs bars" style="right:0"></div><div class="abs bars" style="left:0"></div>
+
+  <div class="abs logo"><b>مطعم<br><span>الحجي</span></b><i>RESTAURANT</i></div>
+  <div class="abs title"><div class="k"><span>عرض خاص</span></div><h1>دجاجة <em>مقرمشة</em></h1></div>
+
+  <img class="abs box" src="box_hd.png" alt="">
+  <div class="abs print"><b>مطعم الحجي</b><i>RESTAURANT</i></div>
+  <img class="abs pepsi" src="../offer/pepsi.png" alt="">
+
+  <div class="abs book">
+    <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 0 0 12 4a9 9 0 1 0 9 9c0-2.12-.74-4.07-1.97-5.61zM12 20a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>
+    <div class="t"><small>حجز مسبق</small><b><span>25</span> دقيقة</b></div>
+  </div>
+
+  <div class="abs price"><div class="burst"></div><div class="burst2"></div>
+    <div class="pin"><small>فقط</small><strong>14,000</strong><em>دينار</em></div></div>
+
+  <div class="abs inc"><span>دجاج مقرمش<i>•</i>بطاطا<i>•</i>صوصات<i>•</i>كول سلو<i>•</i>ببسي</span></div>
+
+  <footer class="abs"><div class="l">للتوصيل</div>
+    <div class="phone"><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>07700240001</span></div></footer>
+</div></body></html>
