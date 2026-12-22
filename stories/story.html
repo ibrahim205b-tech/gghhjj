@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../menu/fonts.css">
+<style>
+:root{--red:#E3141B;--red-d:#9E0B10;--yel:#FFC21A;--blk:#0E0E0E;--cream:#F5EFE4;--ink:#1a1a1a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:var(--cream);overflow:hidden}
+body{font-family:'Alexandria','Cairo',sans-serif;color:var(--ink);position:relative}
+/* faint grid + grain */
+.bg{position:absolute;inset:0;background:
+  linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px) 0 0/60px 60px;}
+.bignum{position:absolute;left:-30px;top:150px;font-family:'Cairo';font-weight:900;font-size:560px;line-height:1;
+  color:transparent;-webkit-text-stroke:3px rgba(227,20,27,.16);letter-spacing:-20px;direction:ltr}
+.wrap{position:absolute;inset:0;padding:70px 64px 0}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;height:96px}
+.brand{display:flex;align-items:center;gap:18px}
+.mark{width:92px;height:92px;border-radius:28px;background:var(--red);display:grid;place-items:center;position:relative;transform:rotate(-6deg)}
+.mark b{font-family:'Cairo';font-weight:900;font-size:58px;color:#fff;line-height:1;margin-top:-6px}
+.mark i{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--yel);top:-8px;left:-8px;border:5px solid var(--cream)}
+.bname small{display:block;font-size:24px;font-weight:600;color:#6b6259;letter-spacing:1px}
+.bname strong{display:block;font-family:'Cairo';font-weight:900;font-size:58px;line-height:1}
+.idx{font-family:'Alexandria';font-weight:600;font-size:24px;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:12px 26px;display:flex;gap:12px;align-items:center}
+.idx em{font-style:normal;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(227,20,27,.18)}
+/* headline */
+.kicker{margin-top:44px;font-size:28px;font-weight:600;color:var(--red);letter-spacing:.5px;display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:46px;height:5px;background:var(--red);border-radius:3px}
+h1{font-family:'Cairo';font-weight:900;font-size:118px;line-height:1.08;margin-top:10px;white-space:nowrap}
+h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%,var(--yel) 92%,transparent 92%);color:inherit;padding:0 6px}
+/* bento */
+.bento{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:560px 440px;gap:22px}
+.card{position:relative;border-radius:46px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -22px rgba(60,20,10,.35)}
+.card.hero{grid-column:1/3}
+.card .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.card .cut{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);max-width:88%;max-height:84%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.card.c-red{background:radial-gradient(circle at 50% 40%,#ff3a3f 0,var(--red) 45%,var(--red-d) 100%)}
+.card.c-yel{background:radial-gradient(circle at 50% 40%,#ffd75c 0,var(--yel) 50%,#e9a400 100%)}
+.card.c-blk{background:radial-gradient(circle at 50% 40%,#3a3a3a 0,#161616 60%,#000 100%)}
+.card.split{background:var(--blk)}
+.card.split .ph{left:auto;right:0;width:600px;transform:none}
+.card.split .fade{position:absolute;top:0;bottom:0;right:420px;width:200px;background:linear-gradient(to left,transparent,var(--blk))}
+.card.split .txt{position:absolute;left:50px;top:0;bottom:0;width:320px;display:flex;flex-direction:column;justify-content:center;color:#fff;text-align:right}
+.card.split .txt small{font-size:26px;color:var(--yel);font-weight:600}
+.card.split .txt b{font-family:'Cairo';font-weight:900;font-size:84px;line-height:1.1}
+.card.split .txt span{align-self:flex-start;margin-top:14px;background:var(--red);border-radius:999px;font-size:30px;font-weight:800;padding:10px 26px}
+.card.split .tag{background:var(--yel);color:var(--blk);font-size:30px}
+.card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 40%)}
+.chip{position:absolute;right:26px;bottom:26px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.94);
+  border-radius:999px;padding:12px 14px 12px 28px;font-weight:800;font-size:32px;color:var(--ink);box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.chip span{background:var(--red);color:#fff;border-radius:999px;font-size:24px;font-weight:600;padding:8px 18px}
+.card.hero .chip{font-size:40px;padding:14px 16px 14px 34px}
+.card.hero .chip span{font-size:28px}
+.plus{position:absolute;z-index:5;width:76px;height:76px;border-radius:50%;background:var(--yel);border:7px solid var(--cream);
+  display:grid;place-items:center;font-family:'Cairo';font-weight:900;font-size:56px;color:var(--ink);line-height:1}
+.tag{position:absolute;top:26px;left:26px;background:var(--blk);color:var(--yel);font-weight:800;font-size:26px;border-radius:999px;padding:12px 24px;display:flex;gap:10px;align-items:center}
+/* price */
+.priceRow{margin-top:26px;display:flex;gap:22px;align-items:stretch;height:230px}
+.price{flex:1;background:var(--blk);border-radius:46px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;padding:0 60px}
+.price:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-150px;top:-120px;background:radial-gradient(circle,rgba(227,20,27,.55),transparent 65%)}
+.price .lbl{position:relative;z-index:1;color:#fff;flex:1;padding-right:40px}
+.price .lbl small{display:block;font-size:28px;font-weight:600;color:#bdb5aa}
+.price .lbl b{display:block;font-family:'Cairo';font-weight:900;font-size:62px;line-height:1.15}
+.price .num{position:relative;z-index:1;direction:ltr;font-family:'Cairo';font-weight:900;font-size:190px;line-height:1;color:var(--yel);letter-spacing:-4px;display:flex;align-items:baseline}
+.price .num sub{font-size:78px;vertical-align:baseline;margin-left:6px;color:#fff;letter-spacing:0;position:relative;top:-6px}
+.cta{width:250px;background:var(--red);border-radius:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px;position:relative;overflow:hidden}
+.cta svg{width:86px;height:86px}
+.cta b{font-family:'Cairo';font-weight:900;font-size:46px;line-height:1}
+/* footer */
+.foot{position:absolute;left:64px;right:64px;bottom:64px;height:150px;border-top:3px dashed rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between;padding-top:20px}
+.phone{direction:ltr;font-family:'Cairo';font-weight:900;font-size:76px;letter-spacing:2px;color:var(--ink);display:flex;align-items:center;gap:20px}
+.phone i{width:74px;height:74px;border-radius:24px;background:var(--ink);display:grid;place-items:center}
+.phone i svg{width:40px;height:40px}
+.loc{text-align:right}
+.loc small{display:block;font-size:24px;color:#6b6259;font-weight:600}
+.loc b{display:block;font-size:34px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bignum" id="bignum"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><i></i><b>ح</b></div>
+      <div class="bname"><small>مطـعـم</small><strong>الحجي</strong></div>
+    </div>
+    <div class="idx"><em></em><span id="idx"></span></div>
+  </div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="h1"></h1>
+  <div class="bento" id="bento"></div>
+  <div class="priceRow">
+    <div class="price">
+      <div class="num" id="num"></div>
+      <div class="lbl"><small id="plbl">سعر العرض</small><b>ألف دينار</b></div>
+    </div>
+    <div class="cta">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h8l6 24h28l6-18H20"/><circle cx="26" cy="52" r="4"/><circle cx="46" cy="52" r="4"/></svg>
+      <b>اطلب</b><b style="font-size:34px;color:var(--yel)">هسه</b>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <div class="loc"><small>توصيل سريع • المعامل</small><b>بستان سامي</b></div>
+  <div class="phone"><i><svg viewBox="0 0 24 24" fill="#FFC21A"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>07700240001</div>
+</div>
+<script>
+const O={
+ 1:{k:'ثلاث نكهات بسعر واحد',h:'جرّب <mark>ألذ 3</mark> نكهات',p:'6',tag:'',items:[
+   {n:'بركر دبل',q:'×1',img:'img/burger_double.png',cut:1,c:'c-red'},
+   {n:'بركر جبن',q:'×1',img:'img/burger_cheese.png',cut:1,c:'c-yel'},
+   {n:'بركر كلاسك',q:'×1',img:'img/burger_classic.png',cut:1,c:'c-blk'}]},
+ 2:{k:'مع 3 قواطي ببسي',h:'كومبو <mark>الحجي</mark>',p:'9',tag:'+ 3 قواطي ببسي',items:[
+   {n:'كنتاكي',q:'3 قطع',img:'img/k3.jpg'},
+   {n:'بركر جبن',q:'×1',img:'img/burger_cheese.png',cut:1,c:'c-yel'},
+   {n:'فنكر جبن',q:'×1',img:'img/fries.jpg'}]},
+ 3:{k:'فقط 11 ألف',h:'كومبو <mark>المزاج</mark>',p:'11',tag:'',items:[
+   {n:'بيتزا',q:'×1',img:'img/pizza.jpg'},
+   {n:'ريزو صغير',q:'×1',img:'img/rizo.jpg'},
+   {n:'كنتاكي',q:'3 قطع',img:'img/k3.jpg'}]},
+ 4:{k:'فقط 16 ألف',h:'كومبو <mark>الشلة</mark>',p:'16',tag:'',items:[
+   {n:'كنتاكي',q:'6 قطع',img:'img/bucket.jpg'},
+   {n:'ستربس',q:'4 قطع',img:'img/strips.jpg'},
+   {n:'ببسي بطل كبير',q:'×1',img:'img/pepsi.png',cut:1,c:'c-blk'}]},
+ 5:{k:'فقط 15 ألف',h:'كومبو <mark>العائلة</mark>',p:'15',tag:'',items:[
+   {n:'كنتاكي',q:'6 قطع',img:'img/bucket.jpg'},
+   {n:'بيتزا',q:'×1',img:'img/pizza.jpg'},
+   {n:'ريزو صغير',q:'×1',img:'img/rizo.jpg'}]},
+};
+const id=+(new URLSearchParams(location.search).get('n')||1), o=O[id];
+document.getElementById('bignum').textContent=o.p;
+document.getElementById('idx').textContent='عرض '+['','١','٢','٣','٤','٥'][id]+' / ٥';
+document.getElementById('kicker').textContent=o.k;
+document.getElementById('h1').innerHTML=o.h;
+document.getElementById('num').innerHTML=o.p;
+const b=document.getElementById('bento');
+o.items.forEach((it,i)=>{
+  const d=document.createElement('div'); d.className='card'+(i==0?' hero':'')+(it.cut?' '+it.c:'');
+  if(i==0&&!it.cut){d.className+=' split';d.innerHTML=`<img class="ph" src="${it.img}"><div class="fade"></div><div class="txt"><small>نجم العرض</small><b>${it.n}</b><span>${it.q}</span></div>`+(o.tag?`<div class="tag">${o.tag}</div>`:'');b.appendChild(d);return;}
+  d.innerHTML=(it.cut?`<img class="cut" src="${it.img}">`:`<img class="ph" src="${it.img}"><div class="shade"></div>`)+
+    `<div class="chip">${it.n}<span>${it.q}</span></div>`+(i==0&&o.tag?`<div class="tag">${o.tag}</div>`:'');
+  b.appendChild(d);
+});
+const p=document.createElement('div'); p.className='plus'; p.textContent='+';
+p.style.cssText='left:50%;top:560px;transform:translate(-50%,-50%) translateY(11px)'; b.style.position='relative'; b.appendChild(p);
+</script>
+</body>
+</html>
