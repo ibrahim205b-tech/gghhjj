@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../menu/fonts.css">
+<style>
+:root{--red:#E3141B;--yel:#FFC21A;--blk:#0E0E0E;--cream:#F5EFE4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{display:grid;place-items:center;background:var(--bg,var(--cream))}
+body.t{background:transparent}
+.mk{display:block}
+.lock{display:flex;align-items:center;gap:56px}
+.lock .mk{width:520px;height:520px;margin-top:-60px}
+.wm{display:flex;flex-direction:column;align-items:flex-start}
+.wm .a{font-family:'Alexandria';font-weight:700;font-size:58px;letter-spacing:14px;color:var(--c-a,var(--red));line-height:1;display:flex;align-items:center;gap:22px}
+.wm .a:after{content:"";width:150px;height:9px;border-radius:5px;background:var(--yel)}
+.wm .b{font-family:'Marhey';font-weight:700;font-size:300px;line-height:1.08;color:var(--c-b,var(--blk));margin-top:-6px}
+.wm .c{font-family:'Montserrat';font-weight:800;font-size:40px;letter-spacing:17px;color:var(--c-c,#7a7065);direction:ltr;margin-top:64px;padding-right:6px}
+body.dark{--halo:#FFC21A;--bg:#0E0E0E;--c-b:#fff;--c-a:var(--yel);--c-c:#a89e92}
+body.red{--bg:#E3141B;--c-b:#fff;--c-a:#fff;--c-c:#ffd2d4}
+body.red .wm .a:after{background:#fff}
+body.stack .lock{flex-direction:column;gap:0}
+body.stack .wm{align-items:center}
+body.stack .lock .mk{width:500px;height:500px;margin:0 0 -40px}
+body.stack .wm .b{font-size:230px}
+body.stack .wm .a{font-size:46px}
+body.stack .wm .a:before{content:"";width:110px;height:8px;border-radius:5px;background:var(--yel)}
+body.stack .wm .a:after{width:110px;height:8px}
+body.stack .wm .c{font-size:30px;letter-spacing:13px}
+body.icon .wm{display:none}
+body.icon .lock .mk{width:88vmin;height:88vmin;margin:0}
+body.app .lock{display:none}
+body.app .appi{display:grid}
+.appi{display:none;width:80vmin;height:80vmin;border-radius:18vmin;background:var(--red);place-items:center;overflow:hidden}
+.appi .mk{width:84vmin;height:84vmin;margin-top:6vmin}
+</style></head><body>
+<div class="lock">{{MARK}}<div class="wm"><div class="a">مطعم</div><div class="b">الحجي</div><div class="c">AL-HAJJI RESTAURANT</div></div></div>
+<div class="appi">{{MARK}}</div>
+</body></html>

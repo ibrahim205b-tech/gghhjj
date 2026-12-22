@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../menu/fonts.css">
+<style>
+:root{--red:#E3141B;--red-d:#9E0B10;--yel:#FFC21A;--blk:#0E0E0E;--cream:#F5EFE4;--kraft:#C9A27A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;background:#222;font-family:'Alexandria',sans-serif}
+.page{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--cream)}
+.emb svg{width:100%;height:100%;display:block}
+.pg-h{position:absolute;top:70px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid rgba(0,0,0,.12);padding-bottom:22px}
+.pg-h h2{font-family:'Marhey';font-weight:700;font-size:64px;line-height:1;color:var(--blk)}
+.pg-h span{font-family:'Montserrat';font-weight:800;font-size:22px;letter-spacing:8px;color:var(--red);direction:ltr}
+.pg-h small{display:block;font-family:'Alexandria';font-weight:600;font-size:24px;color:#7a7065;margin-top:12px}
+.cap{font-family:'Alexandria';font-weight:600;font-size:22px;color:#7a7065;text-align:center;margin-top:18px}
+.foot{position:absolute;bottom:40px;left:90px;right:90px;display:flex;justify-content:space-between;font-family:'Montserrat';font-weight:600;font-size:18px;letter-spacing:5px;color:#9a8f83;direction:ltr}
+/* ---------- cover ---------- */
+.cover{background:radial-gradient(circle at 70% 50%,#ff2a31 0,var(--red) 40%,var(--red-d) 100%)}
+.cover .rays{position:absolute;right:-560px;top:-700px;width:2400px;height:2400px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,transparent 6deg 18deg);border-radius:50%}
+.cover .emb{position:absolute;right:170px;top:110px;width:860px;height:860px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.cover .ct{position:absolute;left:150px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.cover .ct .k{font-family:'Montserrat';font-weight:800;font-size:24px;letter-spacing:10px;color:var(--yel);direction:ltr;text-align:right}
+.cover .ct h1{font-family:'Marhey';font-weight:700;font-size:150px;line-height:1.15;margin-top:20px}
+.cover .ct h1 em{font-style:normal;color:var(--yel)}
+.cover .ct p{font-family:'Alexandria';font-weight:600;font-size:38px;margin-top:26px;opacity:.95}
+.cover .ct .ln{width:140px;height:8px;border-radius:4px;background:var(--yel);margin-top:40px}
+.cover .ct .meta{margin-top:30px;font-size:24px;font-weight:600;opacity:.85}
+/* ---------- logo system ---------- */
+.ls .grid{position:absolute;top:210px;right:90px;left:90px;bottom:100px;display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:28px}
+.tile{border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.tile .lbl{position:absolute;top:22px;right:28px;font-family:'Alexandria';font-weight:700;font-size:20px;opacity:.65}
+.tile.big{grid-row:1/3;background:#fff}
+.tile.big .emb{width:560px;height:560px}
+.lock{display:flex;align-items:center;gap:26px}
+.lock .emb{width:220px;height:220px}
+.wm{display:flex;flex-direction:column;align-items:flex-start}
+.wm .a{font-family:'Alexandria';font-weight:700;font-size:30px;color:var(--red);letter-spacing:6px;display:flex;align-items:center;gap:14px}
+.wm .a:after{content:"";width:70px;height:5px;border-radius:3px;background:var(--yel)}
+.wm .b{font-family:'Marhey';font-weight:700;font-size:118px;line-height:1.1;color:var(--blk)}
+.wm .c{font-family:'Montserrat';font-weight:800;font-size:19px;letter-spacing:9px;color:#7a7065;direction:ltr;margin-top:30px}
+.on-dark,.sign,.app2{--halo:#FFC21A}
+.on-dark .wm .b{color:#fff}.on-dark .wm .c{color:#b9afa3}.on-dark .wm .a{color:var(--yel)}
+.on-red .wm .b{color:#fff}.on-red .wm .c{color:#ffd0d2}.on-red .wm .a{color:#fff}
+.mono svg{filter:grayscale(1) contrast(1.6) brightness(.9)}
+.app{width:220px;height:220px;border-radius:52px;background:var(--red);display:grid;place-items:center;box-shadow:0 26px 40px -16px rgba(0,0,0,.45);overflow:hidden}
+.app .emb{width:250px;height:250px}
+/* ---------- colors & type ---------- */
+.ct2 .sw{position:absolute;top:210px;right:90px;width:1000px;height:520px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
+.sw div{border-radius:30px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.sw b{font-family:'Marhey';font-weight:700;font-size:34px;white-space:nowrap}
+.sw i{font-style:normal;font-family:'Montserrat';font-weight:600;font-size:20px;letter-spacing:2px;direction:ltr;text-align:right;margin-top:8px;opacity:.85;line-height:1.6}
+.ty{position:absolute;top:210px;left:90px;width:680px;height:780px;background:#fff;border-radius:30px;padding:44px}
+.ty .row{border-bottom:2px solid #eee;padding:18px 0}
+.ty .row:last-child{border:0}
+.ty .nm{font-family:'Montserrat';font-weight:700;font-size:18px;letter-spacing:4px;color:var(--red);direction:ltr;text-align:right}
+.pattern{position:absolute;right:90px;top:760px;width:1000px;height:230px;border-radius:30px;background-color:var(--red);overflow:hidden}
+/* ---------- applications ---------- */
+.apps .stage{position:absolute;inset:0;background:linear-gradient(#efe7d9,#e4d9c6)}
+.apps .floor{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(#d9ccb6,#cbbb9f)}
+/* box */
+.box{position:absolute;left:640px;top:430px;width:560px;height:400px}
+.box .front{position:absolute;left:0;top:120px;width:560px;height:330px;background:var(--red);border-radius:6px 6px 14px 14px;overflow:hidden;box-shadow:0 50px 60px -30px rgba(0,0,0,.5)}
+.box .front:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(0,0,0,.05) 60px 62px)}
+.box .band{position:absolute;left:0;right:0;bottom:44px;height:70px;background:var(--blk);display:flex;align-items:center;justify-content:center;gap:20px;color:var(--yel);font-family:'Montserrat';font-weight:800;font-size:20px;letter-spacing:8px;direction:ltr}
+.box .front .emb{position:absolute;left:50%;top:22px;width:200px;height:200px;transform:translateX(-50%)}
+.box .lid{position:absolute;left:0;top:0;width:560px;height:130px;background:linear-gradient(#ff3b41,#c80f15);transform-origin:bottom;transform:perspective(900px) rotateX(58deg);border-radius:10px 10px 0 0}
+.box .lid:after{content:"";position:absolute;left:40px;right:40px;top:30px;height:60px;border-radius:30px;background:repeating-linear-gradient(90deg,var(--yel) 0 30px,transparent 30px 50px);opacity:.5}
+/* cup */
+.cup{position:absolute;left:1280px;top:330px;width:300px;height:520px}
+.cup .body{position:absolute;left:0;top:60px;width:300px;height:460px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:
+  linear-gradient(90deg,rgba(0,0,0,.18),transparent 25%,rgba(255,255,255,.25) 45%,transparent 60%,rgba(0,0,0,.22)),
+  repeating-linear-gradient(90deg,#fff 0 30px,var(--red) 30px 60px)}
+.cup .wrap{position:absolute;left:24px;right:24px;top:200px;height:190px;background:#fff;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);display:grid;place-items:center}
+.cup .wrap .emb{width:170px;height:170px}
+.cup .lid{position:absolute;left:-12px;top:30px;width:324px;height:46px;border-radius:14px;background:linear-gradient(#fff,#d9d4cc);box-shadow:0 6px 10px rgba(0,0,0,.15)}
+.cup .lid:before{content:"";position:absolute;left:70px;right:70px;top:-26px;height:30px;border-radius:14px 14px 0 0;background:linear-gradient(#fff,#e8e4dd)}
+.cup .straw{position:absolute;left:190px;top:-120px;width:22px;height:200px;background:repeating-linear-gradient(-30deg,var(--red) 0 12px,#fff 12px 24px);transform:rotate(12deg);border-radius:6px}
+/* bag */
+.bag{position:absolute;left:180px;top:300px;width:400px;height:560px}
+.bag .b{position:absolute;left:0;top:70px;width:400px;height:490px;background:linear-gradient(90deg,#b98e62,var(--kraft) 20%,#d4b089 60%,#b48a5f);clip-path:polygon(0 4%,100% 0,100% 100%,0 100%);box-shadow:0 40px 50px -30px rgba(0,0,0,.5)}
+.bag .top{position:absolute;left:0;top:40px;width:400px;height:70px;background:repeating-linear-gradient(90deg,#a87d52 0 10px,#b98e62 10px 20px);clip-path:polygon(0 100%,4% 0,8% 100%,12% 0,16% 100%,20% 0,24% 100%,28% 0,32% 100%,36% 0,40% 100%,44% 0,48% 100%,52% 0,56% 100%,60% 0,64% 100%,68% 0,72% 100%,76% 0,80% 100%,84% 0,88% 100%,92% 0,96% 100%,100% 0)}
+.bag .emb{position:absolute;left:70px;top:170px;width:260px;height:260px;mix-blend-mode:multiply;filter:grayscale(1) contrast(3) brightness(.85)}
+.bag .t{position:absolute;left:0;right:0;top:450px;text-align:center;font-family:'Marhey';font-weight:700;font-size:44px;color:#2a1b0e;opacity:.85}
+.apps .tag{position:absolute;font-family:'Alexandria';font-weight:700;font-size:22px;color:#6b6259;background:rgba(255,255,255,.7);padding:8px 20px;border-radius:999px}
+/* sign + phone page */
+.app2{background:#141414}
+.wall{position:absolute;inset:0;right:820px;background:
+  linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.6)),
+  repeating-linear-gradient(0deg,#2b2320 0 58px,#1c1716 58px 62px),#2b2320}
+.wall:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.35) 118px 122px);mask:repeating-linear-gradient(0deg,#000 0 62px,transparent 62px 124px)}
+.sign{position:absolute;left:110px;top:200px;width:880px;height:300px;background:var(--blk);border-radius:28px;border:6px solid #2a2a2a;display:flex;align-items:center;justify-content:center;gap:40px;
+  box-shadow:0 0 0 2px #000,0 30px 80px rgba(227,20,27,.45),0 0 140px rgba(255,194,26,.25)}
+.sign .emb{width:250px;height:250px;filter:drop-shadow(0 0 22px rgba(255,194,26,.55))}
+.sign .wm .b{color:#fff;font-size:120px;text-shadow:0 0 18px rgba(255,255,255,.55),0 0 50px rgba(227,20,27,.8)}
+.sign .wm .a{color:var(--yel);text-shadow:0 0 12px rgba(255,194,26,.8)}
+.sign .wm .c{color:#d8cfc3}
+.awning{position:absolute;left:60px;top:560px;width:980px;height:150px;background:repeating-linear-gradient(90deg,var(--red) 0 70px,#fff 70px 140px);clip-path:polygon(0 0,100% 0,100% 70%,96.4% 100%,92.8% 70%,89.2% 100%,85.7% 70%,82.1% 100%,78.5% 70%,75% 100%,71.4% 70%,67.8% 100%,64.2% 70%,60.7% 100%,57.1% 70%,53.5% 100%,50% 70%,46.4% 100%,42.8% 70%,39.2% 100%,35.7% 70%,32.1% 100%,28.5% 70%,25% 100%,21.4% 70%,17.8% 100%,14.2% 70%,10.7% 100%,7.1% 70%,3.5% 100%,0 70%)}
+.awning:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.2))}
+.phonewrap{position:absolute;right:0;top:0;bottom:0;width:820px;background:var(--cream);display:grid;place-items:center}
+.phone{width:430px;height:880px;border-radius:64px;background:#111;padding:16px;box-shadow:0 50px 80px -30px rgba(0,0,0,.6)}
+.scr{width:100%;height:100%;border-radius:50px;background:#fff;overflow:hidden;position:relative;font-family:'Alexandria'}
+.scr .bar{height:60px}
+.scr .hd{display:flex;align-items:center;gap:26px;padding:10px 26px}
+.scr .av{width:120px;height:120px;border-radius:50%;padding:5px;background:conic-gradient(var(--yel),var(--red),var(--yel))}
+.scr .av .emb{width:110px;height:110px;border-radius:50%;background:#fff;padding:2px}
+.scr .st{display:flex;gap:22px;text-align:center;font-size:15px;color:#555}
+.scr .st b{display:block;font-size:22px;color:#111;font-family:'Montserrat'}
+.scr .nm{padding:8px 26px;font-weight:800;font-size:20px}
+.scr .bio{padding:0 26px;font-size:15px;color:#444;line-height:1.6}
+.scr .btn{margin:14px 26px;display:flex;gap:10px}
+.scr .btn div{flex:1;background:#efefef;border-radius:10px;text-align:center;padding:10px;font-weight:700;font-size:15px}
+.scr .btn div.p{background:var(--red);color:#fff}
+.scr .hl{display:flex;gap:16px;padding:8px 26px}
+.scr .hl div{width:64px;height:64px;border-radius:50%;border:2px solid #ddd;display:grid;place-items:center;background:var(--blk);color:var(--yel);font-family:'Marhey';font-size:20px}
+.scr .gr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:14px}
+.scr .gr div{aspect-ratio:1;background-size:cover;background-position:center}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover" id="p1">
+  <div class="rays"></div>
+  <div class="emb">{{MARK}}</div>
+  <div class="ct">
+    <div class="k">BRAND IDENTITY · 2026</div>
+    <h1>مطعم<br><em>الحجي</em></h1>
+    <p>ألذ الوجبات السريعة • طعم لا يقاوم</p>
+    <div class="ln"></div>
+    <div class="meta">المعامل – بستان سامي &nbsp;|&nbsp; 07700240001</div>
+  </div>
+</section>
+
+<!-- 2 LOGO SYSTEM -->
+<section class="page ls" id="p2">
+  <div class="pg-h"><div><h2>نظام الشعار</h2><small>الشعار الرئيسي ونسخه المعتمدة</small></div><span>01 — LOGO SYSTEM</span></div>
+  <div class="grid">
+    <div class="tile big"><div class="lbl">الشعار الرئيسي (الختم)</div><div class="emb">{{MARK}}</div></div>
+    <div class="tile" style="background:#fff;grid-column:2/4"><div class="lbl">الشعار الأفقي</div>
+      <div class="lock"><div class="emb">{{MARK}}</div><div class="wm"><div class="a">مطعم</div><div class="b">الحجي</div><div class="c">AL-HAJJI RESTAURANT</div></div></div></div>
+    <div class="tile on-dark" style="background:var(--blk)"><div class="lbl" style="color:#fff">على خلفية داكنة</div>
+      <div class="lock" style="transform:scale(.72)"><div class="emb">{{MARK}}</div><div class="wm"><div class="a">مطعم</div><div class="b">الحجي</div><div class="c">AL-HAJJI RESTAURANT</div></div></div></div>
+    <div class="tile" style="background:var(--yel)"><div class="lbl">أيقونة التطبيق / البروفايل</div><div style="display:flex;gap:30px;align-items:center"><div class="app"><div class="emb">{{MARK}}</div></div><div class="emb mono" style="width:200px;height:200px">{{MARK}}</div></div></div>
+  </div>
+  <div class="foot"><span>AL-HAJJI RESTAURANT</span><span>BRAND GUIDELINES</span></div>
+</section>
+
+<!-- 3 COLORS & TYPE -->
+<section class="page ct2" id="p3">
+  <div class="pg-h"><div><h2>الألوان والخطوط</h2><small>لوحة الألوان الثابتة والخطوط المعتمدة للهوية</small></div><span>02 — COLOR &amp; TYPE</span></div>
+  <div class="sw">
+    <div style="background:var(--red)"><b>أحمر الحجي</b><i>#E3141B<br>RGB 227 20 27<br>CMYK 0 95 90 0</i></div>
+    <div style="background:var(--yel);color:var(--blk)"><b>أصفر النار</b><i>#FFC21A<br>RGB 255 194 26</i></div>
+    <div style="background:var(--blk)"><b>فحمي</b><i>#0E0E0E<br>RGB 14 14 14</i></div>
+    <div style="background:var(--cream);color:var(--blk);border:2px solid #ddd2c0"><b>كريمي</b><i>#F5EFE4<br>RGB 245 239 228</i></div>
+  </div>
+  <div class="pattern" id="pat"></div>
+  <div class="ty">
+    <div class="row"><div class="nm">PRIMARY — MARHEY BOLD</div><div style="font-family:'Marhey';font-weight:700;font-size:96px;line-height:1.25">مطعم الحجي</div><div style="font-family:'Marhey';font-size:30px;color:#666">للعناوين والشعار والعروض</div></div>
+    <div class="row"><div class="nm">SECONDARY — ALEXANDRIA</div><div style="font-family:'Alexandria';font-weight:800;font-size:54px;line-height:1.4">ألذ الوجبات السريعة</div><div style="font-family:'Alexandria';font-weight:400;font-size:26px;color:#666;line-height:1.6">للنصوص والقوائم والأسعار: أ ب ت ث ج ح خ ١٢٣٤٥</div></div>
+    <div class="row"><div class="nm">LATIN — MONTSERRAT</div><div style="font-family:'Montserrat';font-weight:800;font-size:52px;direction:ltr;text-align:right;letter-spacing:4px">AL-HAJJI</div><div style="font-family:'Montserrat';font-weight:600;font-size:24px;color:#666;direction:ltr;text-align:right">Aa Bb Cc 0123456789</div></div>
+  </div>
+  <div class="foot"><span>AL-HAJJI RESTAURANT</span><span>BRAND GUIDELINES</span></div>
+</section>
+
+<!-- 4 APPLICATIONS: packaging -->
+<section class="page apps" id="p4">
+  <div class="stage"></div><div class="floor"></div>
+  <div class="pg-h" style="z-index:2"><div><h2>التغليف</h2><small>العلبة، الكوب، والكيس الورقي</small></div><span>03 — PACKAGING</span></div>
+  <div class="bag"><div class="top"></div><div class="b"></div><div class="emb">{{MARK}}</div><div class="t">مطعم الحجي</div></div>
+  <div class="box"><div class="lid"></div><div class="front"><div class="emb">{{MARK}}</div><div class="band">AL-HAJJI · طعم لا يقاوم · AL-HAJJI</div></div></div>
+  <div class="cup"><div class="straw"></div><div class="lid"></div><div class="body"></div><div class="wrap"><div class="emb">{{MARK}}</div></div></div>
+  <div class="foot"><span>AL-HAJJI RESTAURANT</span><span>BRAND GUIDELINES</span></div>
+</section>
+
+<!-- 5 APPLICATIONS: sign + social -->
+<section class="page app2" id="p5">
+  <div class="wall"></div>
+  <div class="sign"><div class="emb">{{MARK}}</div><div class="wm"><div class="a">مطعم</div><div class="b">الحجي</div><div class="c">AL-HAJJI RESTAURANT</div></div></div>
+  <div class="awning"></div>
+  <div style="position:absolute;left:110px;bottom:90px;color:#fff;font-family:'Marhey';font-size:56px">واجهة المحل</div>
+  <div style="position:absolute;left:110px;bottom:60px;color:#bdb3a7;font-family:'Montserrat';font-weight:700;letter-spacing:6px;font-size:18px;direction:ltr">04 — STOREFRONT &amp; SOCIAL</div>
+  <div class="phonewrap"><div class="phone"><div class="scr">
+    <div class="bar"></div>
+    <div class="hd"><div class="av"><div class="emb">{{MARK}}</div></div><div class="st"><div><b>1,248</b>منشور</div><div><b>58K</b>متابع</div><div><b>12</b>يتابع</div></div></div>
+    <div class="nm">مطعم الحجي</div>
+    <div class="bio">ألذ الوجبات السريعة • طعم لا يقاوم 🔥<br>📍 المعامل – بستان سامي<br>📞 07700240001 — توصيل سريع</div>
+    <div class="btn"><div class="p">اطلب هسه</div><div>رسالة</div></div>
+    <div class="hl"><div>عروض</div><div>بركر</div><div>بيتزا</div><div>كنتاكي</div></div>
+    <div class="gr">
+      <div style="background-image:url(../stories/img/burger_double.png);background-color:var(--red);background-size:85%;background-repeat:no-repeat"></div>
+      <div style="background-image:url(../stories/img/pizza.jpg)"></div>
+      <div style="background-image:url(../stories/img/burger_cheese.png);background-color:var(--yel);background-size:85%;background-repeat:no-repeat"></div>
+      <div style="background-image:url(../stories/img/k3.jpg)"></div>
+      <div style="background-image:url(../stories/img/burger_classic.png);background-color:var(--blk);background-size:85%;background-repeat:no-repeat"></div>
+      <div style="background-image:url(../stories/img/rizo.jpg)"></div>
+    </div>
+  </div></div></div>
+</section>
+
+<script>
+// brand pattern: flames + stars + ح tiles
+const pat=document.getElementById('pat');
+let h='';const fl='<svg viewBox="-35 -32 70 90" width="46" height="58"><path fill="#FFC21A" d="M0 54C-20 54-31 40-31 25-31 10-20 1-15-7-14 3-9 9-3 11-6-3 0-18 11-29 9-15 17-5 24 4 29 11 31 18 31 25 31 41 19 54 0 54Z"/></svg>';
+for(let r=0;r<4;r++)for(let c=0;c<14;c++){const x=c*76+(r%2?38:0)-10,y=r*62+10;const k=(r+c)%3;
+ h+=`<div style="position:absolute;left:${x}px;top:${y}px;width:60px;height:60px;display:grid;place-items:center;font-family:Marhey;font-weight:700;font-size:44px;color:${k==1?'#fff':'#0E0E0E'};opacity:${k==2?1:.9}">${k==0?fl:k==1?'ح':'★'}</div>`}
+pat.innerHTML=h;
+</script>
+</body>
+</html>
