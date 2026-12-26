@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand/fonts.css"><link rel="stylesheet" href="../menu/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:var(--H);overflow:hidden}
+body{--H:1350px;position:relative;font-family:'Alexandria';background:radial-gradient(circle at 50% 40%,#ff2b32 0,#E3141B 40%,#8a090e 100%)}
+body.tall{--H:1920px}
+.rays{position:absolute;left:-760px;top:-760px;width:2600px;height:2600px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 7deg,transparent 7deg 15deg)}
+body.tall .rays{top:-500px}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.10) 2px,transparent 2.5px);background-size:26px 26px;mask:linear-gradient(transparent 55%,#000)}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:var(--pt,58px)}
+body.tall{--pt:210px}
+.brand{display:flex;align-items:center;gap:18px;font-family:'Marhey';font-weight:700;font-size:62px;color:#fff;letter-spacing:1px}
+.brand:before,.brand:after{content:"";width:60px;height:7px;border-radius:4px;background:#FFC21A}
+.daily{margin-top:22px;font-family:'Montserrat';font-weight:800;font-size:26px;letter-spacing:12px;color:#0E0E0E;background:#FFC21A;padding:10px 26px 10px 14px;border-radius:999px;direction:ltr}
+.upto{margin-top:40px;font-family:'Marhey';font-weight:700;font-size:74px;color:#fff;transform:rotate(-4deg)}
+.deal{position:relative;display:flex;align-items:center;direction:ltr;transform:rotate(-4deg);margin-top:-14px}
+.num{font-family:'Montserrat';font-weight:800;font-size:380px;line-height:1;color:#fff;letter-spacing:-14px;text-shadow:1px 1px 0 #0E0E0E,2px 2px 0 #0E0E0E,3px 3px 0 #0E0E0E,4px 4px 0 #0E0E0E,5px 5px 0 #0E0E0E,6px 6px 0 #0E0E0E,7px 7px 0 #0E0E0E,8px 8px 0 #0E0E0E,9px 9px 0 #0E0E0E,10px 10px 0 #0E0E0E,11px 11px 0 #0E0E0E,12px 12px 0 #0E0E0E,13px 13px 0 #0E0E0E,14px 14px 0 #0E0E0E,15px 15px 0 #0E0E0E,16px 16px 0 #0E0E0E,17px 17px 0 #0E0E0E,18px 18px 0 #0E0E0E,19px 19px 0 #0E0E0E,20px 20px 0 #0E0E0E,21px 21px 0 #0E0E0E,22px 22px 0 #0E0E0E,23px 23px 0 #0E0E0E,24px 24px 0 #0E0E0E,26px 26px 34px rgba(0,0,0,.45)}
+.side{display:flex;flex-direction:column;align-items:flex-start;margin-left:34px;gap:14px}
+.pct{font-family:'Montserrat';font-weight:800;font-size:150px;line-height:.9;color:#FFC21A;text-shadow:1px 1px 0 #0E0E0E,2px 2px 0 #0E0E0E,3px 3px 0 #0E0E0E,4px 4px 0 #0E0E0E,5px 5px 0 #0E0E0E,6px 6px 0 #0E0E0E,7px 7px 0 #0E0E0E,8px 8px 0 #0E0E0E,9px 9px 0 #0E0E0E,10px 10px 0 #0E0E0E,11px 11px 0 #0E0E0E,12px 12px 0 #0E0E0E,13px 13px 0 #0E0E0E,14px 14px 0 #0E0E0E}
+.off{font-family:'Montserrat';font-weight:800;font-size:66px;color:#fff;background:#0E0E0E;padding:2px 22px 6px;border-radius:14px;letter-spacing:4px}
+.burst{position:absolute;right:70px;top:var(--bt,250px);width:210px;height:210px;transform:rotate(14deg)}
+body.tall .burst{--bt:420px}
+.burst svg{width:100%;height:100%}
+.burst span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'Marhey';font-weight:700;font-size:40px;line-height:1.1;color:#0E0E0E}
+.coupon{position:relative;margin-top:60px;width:940px;height:270px;display:flex;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.coupon .l,.coupon .r{height:100%;background:#fff;position:relative}
+.coupon .r{flex:1;border-radius:30px 0 0 30px;display:flex;align-items:center;justify-content:center;gap:28px;padding:0 30px;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 26px,#000 27px)}
+.coupon .l{width:300px;background:#FFC21A;border-radius:0 30px 30px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  -webkit-mask:radial-gradient(circle at 100% 50%,transparent 26px,#000 27px)}
+.coupon .cut{position:absolute;left:300px;top:22px;bottom:22px;border-left:5px dashed rgba(0,0,0,.28)}
+.gift{width:150px;height:150px}
+.r .t{font-family:'Marhey';font-weight:700;font-size:78px;color:#0E0E0E;line-height:1.1;white-space:nowrap}
+.r .t em{font-style:normal;color:#E3141B}
+.r small{display:block;font-family:'Alexandria';font-weight:600;font-size:28px;color:#6b6259;margin-top:10px}
+.l b{font-family:'Marhey';font-weight:700;font-size:62px;color:#0E0E0E;line-height:1.1}
+.l i{font-style:normal;font-family:'Alexandria';font-weight:700;font-size:26px;color:#7a1206}
+.call{position:absolute;left:60px;right:60px;bottom:var(--cb,54px);height:140px;background:#0E0E0E;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 50px;border:5px solid #FFC21A}
+body.tall .call{--cb:330px}
+.call .lab{display:flex;align-items:center;gap:16px;font-family:'Marhey';font-weight:700;font-size:44px;color:#fff;white-space:nowrap}
+.sc{width:86px;height:60px}
+.call .ph{direction:ltr;display:flex;align-items:center;gap:20px;background:#FFC21A;border-radius:999px;height:104px;padding:0 36px 0 14px}
+.call .ph i{width:78px;height:78px;border-radius:50%;background:#0E0E0E;display:grid;place-items:center}
+.call .ph i svg{width:40px;height:40px}
+.call .ph b{font-family:'Montserrat';font-weight:800;font-size:58px;color:#0E0E0E;letter-spacing:1px}
+.food{position:absolute;left:-60px;top:var(--ft,250px);width:300px;transform:rotate(-14deg);filter:drop-shadow(0 26px 24px rgba(0,0,0,.5))}
+body.tall .food{--ft:470px}
+</style></head><body>
+<div class="rays"></div><div class="grain"></div>
+<img class="food" src="../stories/img/burger_cheese.png">
+<div class="burst"><svg viewBox="-100 -100 200 200"><polygon fill="#FFC21A" stroke="#0E0E0E" stroke-width="6" stroke-linejoin="round" points="96.0,0.0 73.4,19.7 83.1,48.0 53.7,53.7 48.0,83.1 19.7,73.4 0.0,96.0 -19.7,73.4 -48.0,83.1 -53.7,53.7 -83.1,48.0 -73.4,19.7 -96.0,0.0 -73.4,-19.7 -83.1,-48.0 -53.7,-53.7 -48.0,-83.1 -19.7,-73.4 -0.0,-96.0 19.7,-73.4 48.0,-83.1 53.7,-53.7 83.1,-48.0 73.4,-19.7"/></svg><span>فقط<br>اليوم</span></div>
+<div class="wrap">
+ <div class="brand">مطعم الحجي</div>
+ <div class="daily">DAILY DEAL</div>
+ <div class="upto">خصم يصل لـ</div>
+ <div class="deal"><div class="num">10</div><div class="side"><div class="pct">%</div><div class="off">OFF</div></div></div>
+ <div class="coupon"><div class="l"><b>أو</b><i>اختار اللي يعجبك</i></div><div class="cut"></div><div class="r"><svg viewBox="0 0 120 120" class="gift"><defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs>
+<path d="M60 34C48 10 26 14 30 28 33 38 52 36 60 34ZM60 34C72 10 94 14 90 28 87 38 68 36 60 34Z" fill="#E3141B" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+<rect x="18" y="52" width="84" height="58" rx="6" fill="url(#gy)" stroke="#0E0E0E" stroke-width="5"/>
+<rect x="12" y="36" width="96" height="22" rx="5" fill="#FFC21A" stroke="#0E0E0E" stroke-width="5"/>
+<rect x="52" y="36" width="16" height="74" fill="#E3141B" stroke="#0E0E0E" stroke-width="5"/></svg><div><div class="t">هدية <em>مجانية</em></div><small>ويه طلبك اليوم</small></div></div></div>
+</div>
+<div class="call"><div class="lab"><svg viewBox="0 0 64 44" class="sc" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="34" r="7"/><circle cx="52" cy="34" r="7"/><path d="M19 34h18l6-14h7"/><path d="M48 20l4 14"/><rect x="6" y="12" width="16" height="13" rx="2"/><path d="M14 25v4M30 20l-4-8h-4"/></svg>اطلب توصيل</div><div class="ph"><i><svg viewBox="0 0 24 24" fill="#FFC21A"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i><b>07700240001</b></div></div>
+</body></html>
