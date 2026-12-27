@@ -1,0 +1,6 @@
+node_modules/
+public/stock/
+public/seg/
+out/*.wav
+out/video_*_silent.mp4
+out/_premix.wav
