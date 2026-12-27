@@ -3,7 +3,7 @@ normalises to -14 LUFS / -1 dBTP and muxes with the picture.
 usage: python3 audio/mix.py <silent_video.mp4> <out.mp4> [voiceover.wav]"""
 import json, sys, wave, subprocess, numpy as np
 TL = json.load(open('src/timeline.json')); SR = 48000
-vid, out = sys.argv[1], sys.argv[2]; CRF = '21' if '4k' in out else '19'; vo_path = sys.argv[3] if len(sys.argv) > 3 else None
+vid, out = sys.argv[1], sys.argv[2]; CRF = '23' if '4k' in out else '19'; vo_path = sys.argv[3] if len(sys.argv) > 3 else None
 
 def read(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
@@ -44,6 +44,6 @@ with wave.open(tmp, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1).T*32767).astype('<i2').tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', str(SR), 'out/final_mix.wav'], check=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', 'out/final_mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', CRF, '-preset', 'slow', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', 'out/final_mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', CRF, '-preset', 'medium' if '4k' in out else 'slow', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
                 '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', out], check=True)
 print('wrote', out)
